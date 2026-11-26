@@ -387,7 +387,7 @@ html.js .rv.in{opacity:1;transform:none}
       <details><summary>Who can join?</summary><p>Anyone 18+ who's into crypto, from newcomers to full-time traders and founders. Joining is free; we review every application.</p></details>
       <details><summary>Do I need to connect a wallet?</summary><p>No. Nothing in Wen Date ever needs your keys or a transaction.</p></details>
       <details><summary>Can I stay anonymous?</summary><p>Your CT alias is welcome. Everyone is still verified privately, so the people you meet are real.</p></details>
-      <details><summary>When and where does it launch?</summary><p>Worldwide, in English, invite-only at the start. Apply and we'll email you when your invite is ready.</p></details>
+      <details><summary>When and where does it launch?</summary><p>Worldwide, in English, invite-only at the start. Apply and we'll email you once your invite is approved.</p></details>
       <details><summary>Is this financial advice?</summary><p>No. Wen Date is a social app, and nothing in it is investment advice.</p></details>
     </div>
   </div>
@@ -414,7 +414,7 @@ html.js .rv.in{opacity:1;transform:none}
     $('#wl').style.display = 'none';
     $('#done').classList.add('on');
     $('#myCode').textContent = code;
-    $('#doneTxt').textContent = city ? `We'll email you when your invite for ${city} is ready.` : `We'll email you if your invite is approved.`;
+    $('#doneTxt').textContent = city ? `We'll email you if your invite for ${city} is approved.` : `We'll email you if your invite is approved.`;
   };
   try { const saved = JSON.parse(localStorage.getItem('wendate-wl') || 'null'); if (saved && saved.code) show(saved.code, saved.city); } catch (e) {}
   $('#email').addEventListener('input', () => { $('#err').textContent = ''; });
