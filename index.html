@@ -67,6 +67,7 @@ input::placeholder{color:var(--faint)}
 .chip{height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:#fff;font:500 14px Geist,system-ui,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
 .lbl{font-size:13px;color:var(--faint)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .err{color:#ff8a8f;font-size:13px;min-height:18px}
 .note{font-size:12px;color:var(--faint)}
 .done{display:none;padding:22px;border-radius:24px;background:var(--glass);border:1px solid var(--line);max-width:470px}
@@ -254,6 +255,7 @@ html.js .rv.in{opacity:1;transform:none}
           <input id="city" style="flex:1 1 180px" placeholder="Your city" aria-label="City" autocomplete="address-level2">
           <input id="invite" style="flex:1 1 160px" placeholder="Invite code (optional)" aria-label="Invite code">
         </div>
+        <div class="hp" aria-hidden="true"><label>Company <input id="company" name="company" tabindex="-1" autocomplete="off"></label></div>
         <div class="err" id="err" role="alert"></div>
         <button class="btn" type="submit">Apply for an invite</button>
         <span class="note">18+ only. We review every application and only use your email to send your invite. <a href="/privacy.html">Privacy notice</a>.</span>
@@ -418,10 +420,20 @@ html.js .rv.in{opacity:1;transform:none}
   };
   try { const saved = JSON.parse(localStorage.getItem('wendate-wl') || 'null'); if (saved && saved.code) show(saved.code, saved.city); } catch (e) {}
   $('#email').addEventListener('input', () => { $('#err').textContent = ''; });
+  // spam guards: hidden honeypot field, minimum time on page, disposable domains, links, and a per-browser limit
+  const t0 = Date.now();
+  const DISPOSABLE = /@(mailinator|guerrillamail|10minutemail|tempmail|temp-mail|yopmail|trashmail|getnada|sharklasers|dispostable|throwawaymail|maildrop)\./i;
+  const LINKISH = /(https?:\/\/|www\.|t\.me\/|\.(com|io|xyz|ru|app|link)\b)/i;
   $('#wl').addEventListener('submit', (e) => {
     e.preventDefault();
     const email = $('#email').value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $('#err').textContent = 'Enter a valid email first.'; $('#email').focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 120) { $('#err').textContent = 'Enter a valid email first.'; $('#email').focus(); return; }
+    if (DISPOSABLE.test(email)) { $('#err').textContent = 'Please use an email you check. Throwaway addresses can’t get invites.'; return; }
+    if ($('#company').value || Date.now() - t0 < 2500) { show('WEN-' + Math.random().toString(36).slice(2, 6).toUpperCase(), ''); return; }
+    if (LINKISH.test($('#city').value) || LINKISH.test($('#invite').value)) { $('#err').textContent = 'City and invite code can’t contain links.'; return; }
+    let sent = [];
+    try { sent = JSON.parse(localStorage.getItem('wendate-wl-sent') || '[]').filter((t) => Date.now() - t < 864e5); } catch (err) {}
+    if (sent.length >= 3) { $('#err').textContent = 'You’ve already applied. We’ll be in touch by email.'; return; }
     const city = $('#city').value.trim().slice(0, 40);
     const code = 'WEN-' + Math.random().toString(36).slice(2, 6).toUpperCase();
     const fd = new FormData();
@@ -430,10 +442,10 @@ html.js .rv.in{opacity:1;transform:none}
     fd.append('entry.204221878', city);
     fd.append('entry.1244066014', $('#invite').value.trim().slice(0, 30));
     fd.append('entry.243738466', code);
-    const btn = $('#wl button[type=submit]'); btn.disabled = true; btn.textContent = 'Joining…';
+    const btn = $('#wl button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
     fetch('https://docs.google.com/forms/d/e/1FAIpQLSd0aSrYZApSU7UeolafDRKgkCj6C3v1qsNXG4SKwfg8d3PtRg/formResponse', { method: 'POST', mode: 'no-cors', body: fd })
       .then(() => {
-        try { localStorage.setItem('wendate-wl', JSON.stringify({ code, city })); } catch (err) {}
+        try { localStorage.setItem('wendate-wl', JSON.stringify({ code, city })); localStorage.setItem('wendate-wl-sent', JSON.stringify([...sent, Date.now()])); } catch (err) {}
         show(code, city);
       })
       .catch(() => { $('#err').textContent = 'Something went wrong. Check your connection and try again.'; btn.disabled = false; btn.textContent = 'Apply for an invite'; });
