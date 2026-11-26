@@ -435,20 +435,34 @@ html.js .rv.in{opacity:1;transform:none}
     try { sent = JSON.parse(localStorage.getItem('wendate-wl-sent') || '[]').filter((t) => Date.now() - t < 864e5); } catch (err) {}
     if (sent.length >= 3) { $('#err').textContent = 'You’ve already applied. We’ll be in touch by email.'; return; }
     const city = $('#city').value.trim().slice(0, 40);
-    const code = 'WEN-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-    const fd = new FormData();
-    fd.append('entry.1863410234', email);
-    fd.append('entry.885378801', [...modes].join(', '));
-    fd.append('entry.204221878', city);
-    fd.append('entry.1244066014', $('#invite').value.trim().slice(0, 30));
-    fd.append('entry.243738466', code);
+    const local = 'WEN-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    const invite = $('#invite').value.trim().slice(0, 30);
     const btn = $('#wl button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
-    fetch('https://docs.google.com/forms/d/e/1FAIpQLSd0aSrYZApSU7UeolafDRKgkCj6C3v1qsNXG4SKwfg8d3PtRg/formResponse', { method: 'POST', mode: 'no-cors', body: fd })
-      .then(() => {
-        try { localStorage.setItem('wendate-wl', JSON.stringify({ code, city })); localStorage.setItem('wendate-wl-sent', JSON.stringify([...sent, Date.now()])); } catch (err) {}
-        show(code, city);
+    const done = (code) => {
+      try { localStorage.setItem('wendate-wl', JSON.stringify({ code, city })); localStorage.setItem('wendate-wl-sent', JSON.stringify([...sent, Date.now()])); } catch (err) {}
+      show(code, city);
+    };
+    const fail = (msg) => { $('#err').textContent = msg; btn.disabled = false; btn.textContent = 'Apply for an invite'; };
+    // backup path: the Google Form (used only if our own backend can't be reached)
+    const viaForm = () => {
+      const fd = new FormData();
+      fd.append('entry.1863410234', email); fd.append('entry.885378801', [...modes].join(', '));
+      fd.append('entry.204221878', city); fd.append('entry.1244066014', invite); fd.append('entry.243738466', local);
+      return fetch('https://docs.google.com/forms/d/e/1FAIpQLSd0aSrYZApSU7UeolafDRKgkCj6C3v1qsNXG4SKwfg8d3PtRg/formResponse', { method: 'POST', mode: 'no-cors', body: fd })
+        .then(() => done(local)).catch(() => fail('Something went wrong. Check your connection and try again.'));
+    };
+    const ERR = { email: 'Enter a valid email first.', disposable: 'Please use an email you check. Throwaway addresses can’t get invites.', links: 'City and invite code can’t contain links.', captcha: 'Please try again in a moment.', rate: 'Too many applications from this network. Try again later.' };
+    fetch('https://groutuedegvjzahjeiop.supabase.co/functions/v1/apply', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, modes: [...modes], city, invite, company: $('#company').value, ms: Date.now() - t0 }),
+    })
+      .then(async (r) => {
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.ok) return done(j.code || local);
+        if (ERR[j.error]) return fail(ERR[j.error]);
+        return viaForm();
       })
-      .catch(() => { $('#err').textContent = 'Something went wrong. Check your connection and try again.'; btn.disabled = false; btn.textContent = 'Apply for an invite'; });
+      .catch(viaForm);
   });
   document.querySelectorAll('.arrows button').forEach((b) => b.addEventListener('click', () => {
     const g = document.getElementById(b.dataset.g); const w = g.querySelector('.slide').getBoundingClientRect().width + 16;
