@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wen Date – Dating, friends &amp; networking for crypto people</title>
+<meta name="description" content="Wen Date is the social app for the crypto community: dating, friends and networking with verified members. Trust is earned, never bought. Apply for an invite.">
+<link rel="canonical" href="https://wendate.app/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wen Date">
+<meta property="og:url" content="https://wendate.app/">
+<meta property="og:title" content="Wen Date – Meet people who move markets">
+<meta property="og:description" content="Dating, friends and networking for crypto people. Verified members, invite-only.">
+<meta property="og:image" content="https://wendate.app/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@wendateapp">
+<meta name="twitter:title" content="Wen Date – Meet people who move markets">
+<meta name="twitter:description" content="Dating, friends and networking for crypto people. Verified members, invite-only.">
+<meta name="twitter:image" content="https://wendate.app/og.jpg">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Wen Date","url":"https://wendate.app/","logo":"https://wendate.app/icon-512.png","email":"team@wendate.app","sameAs":["https://x.com/wendateapp"]},{"@type":"WebSite","name":"Wen Date","alternateName":"WenDate","url":"https://wendate.app/"}]}</script>
+<link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23000%22/%3E%3Ccircle cx=%2238%22 cy=%2248%22 r=%2210%22 fill=%22%23F27BB5%22/%3E%3Ccircle cx=%2262%22 cy=%2248%22 r=%2210%22 fill=%22%233FD69A%22/%3E%3C/svg%3E">
+<style>
+/* VOICE: calm, premium, a little playful (gm). Like the app: Raya meets Revolut.
+   IDEA: the page behaves like the app itself, night sky with the green/pink eyes.
+   PICTURE: the panther mark drawing itself (chart ears, candle, glowing eyes); real app screens only blurred, behind a lock.
+   COLOUR and TYPE: black ground, white ink, pink #F27BB5 for love, green #3FD69A for markets. Geist only.
+   LAYOUT: nav, hero (form left, phones right), three ways, safety, members teaser, founding circle, FAQ, footer. */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--dim:rgba(255,255,255,.62);--faint:rgba(255,255,255,.42);--line:rgba(255,255,255,.1);--glass:rgba(255,255,255,.05);--pink:#F27BB5;--green:#3FD69A}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.glow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.glow i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 14s ease-in-out infinite alternate}
+.glow .g1{width:520px;height:520px;left:-140px;top:-160px;background:radial-gradient(circle,rgba(63,214,154,.55),transparent 65%)}
+.glow .g2{width:480px;height:480px;right:-120px;top:40px;background:radial-gradient(circle,rgba(242,123,181,.45),transparent 65%);animation-delay:-5s}
+.glow .g3{width:420px;height:420px;left:35%;top:380px;background:radial-gradient(circle,rgba(47,106,88,.5),transparent 65%);animation-delay:-9s}
+@keyframes drift{to{transform:translate(40px,30px) scale(1.08)}}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(0,0,0,.55);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.3px}
+.links{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--dim)}
+.links a{text-decoration:none}.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;border:0;background:#fff;color:#000;font:600 15px Geist,system-ui,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.btn.ghost{background:var(--glass);color:#fff;border:1px solid var(--line)}
+.btn.sm{height:40px;padding:0 16px;font-size:14px}
+header.hero{position:relative;padding:clamp(40px,7vw,90px) 0 clamp(50px,6vw,80px)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+h1{font-size:clamp(40px,6.2vw,72px);line-height:1.02;letter-spacing:-.045em;font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin:0;text-wrap:balance}
+h3{font-size:19px;letter-spacing:-.3px;margin:0 0 6px;font-weight:600}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--dim);max-width:34ch;margin:18px 0 26px}
+.pill{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:13px;color:var(--dim);margin-bottom:22px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(63,214,154,.15)}
+form{display:grid;gap:12px;max-width:470px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input{height:52px;width:100%;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;padding:0 16px;font:16px Geist,system-ui,sans-serif}
+input::placeholder{color:var(--faint)}
+.chip{height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:#fff;font:500 14px Geist,system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.lbl{font-size:13px;color:var(--faint)}
+.err{color:#ff8a8f;font-size:13px;min-height:18px}
+.note{font-size:12px;color:var(--faint)}
+.done{display:none;padding:22px;border-radius:24px;background:var(--glass);border:1px solid var(--line);max-width:470px}
+.done.on{display:block}
+.code{display:flex;gap:8px;align-items:center;margin-top:12px}
+.code b{flex:1;height:46px;display:flex;align-items:center;padding:0 14px;border-radius:14px;background:rgba(255,255,255,.08);letter-spacing:2px;font-weight:600}
+.peek{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;z-index:3}.peek b{font-size:18px}.peek span{color:var(--dim);font-size:14px}.phone img{pointer-events:none}
+.phones{position:relative;height:clamp(440px,48vw,600px)}
+.phone{position:absolute;width:clamp(200px,21vw,270px);aspect-ratio:390/844;border-radius:38px;padding:8px;background:#111;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px;display:block}
+.p1{left:6%;top:6%;transform:rotate(-6deg);animation:float 7s ease-in-out infinite}
+.p2{right:4%;top:0;transform:rotate(5deg);animation:float 7s ease-in-out -3.5s infinite}
+@keyframes float{50%{translate:0 -10px}}
+@keyframes cin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.strip{border-block:1px solid var(--line);color:var(--dim);font-size:14px}
+.strip .wrap{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;padding-block:18px}
+.strip b{color:#fff;font-weight:500}
+section{padding:clamp(56px,8vw,110px) 0;position:relative}
+.kick{font-size:14px;color:var(--pink);margin-bottom:12px;font-weight:500}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.card{padding:24px;border-radius:26px;background:var(--glass);border:1px solid var(--line)}
+.card p{color:var(--dim);margin:0;font-size:15px}
+.ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);margin-bottom:18px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px;counter-reset:s}
+.step{padding:24px 0 0;border-top:1px solid var(--line)}
+.step .n{font-size:44px;font-weight:600;letter-spacing:-.04em;color:rgba(255,255,255,.22);line-height:1}
+.step p{color:var(--dim);margin:8px 0 0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:48px;align-items:center}
+.list{display:grid;gap:12px;margin-top:28px}
+.li{display:flex;gap:14px;padding:16px;border-radius:20px;background:var(--glass);border:1px solid var(--line)}
+.li p{margin:2px 0 0;color:var(--dim);font-size:15px}
+.shot{justify-self:center;width:min(300px,80%);aspect-ratio:390/844;border-radius:38px;padding:8px;background:#111;border:1px solid rgba(255,255,255,.14)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px;display:block}
+.circle{position:relative;overflow:hidden;border-radius:34px;border:1px solid var(--line);padding:clamp(28px,5vw,60px);background:linear-gradient(135deg,rgba(242,123,181,.14),rgba(63,214,154,.1) 60%,rgba(255,255,255,.02))}
+.perks{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 28px}
+.perks span{height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--line);font-size:14px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:500;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:'+';color:var(--dim);font-size:22px;line-height:1}
+details[open] summary::after{content:'–'}
+details p{color:var(--dim);margin:10px 0 0;max-width:70ch}
+footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--faint);font-size:14px}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+footer nav{position:static;background:none;border:0;backdrop-filter:none;display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.mini{height:190px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:18px;position:relative;overflow:hidden;display:grid;place-items:center}
+.mcard{width:120px;height:150px;border-radius:16px;background:linear-gradient(160deg,#6f8fa8,#2b3442);position:relative;transform:rotate(-4deg);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.mcard b{position:absolute;left:10px;bottom:26px;font-size:15px}.mcard small{position:absolute;left:10px;bottom:10px;font-size:10px;color:rgba(255,255,255,.75)}
+.stamp{position:absolute;top:14px;left:10px;border:2px solid var(--pink);color:var(--pink);font-weight:600;font-size:13px;padding:1px 7px;border-radius:6px;transform:rotate(-12deg)}
+.mback{position:absolute;width:120px;height:150px;border-radius:16px;background:linear-gradient(160deg,#a86f7d,#2b2228);transform:rotate(7deg) translateX(34px);opacity:.6}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:600;border:2px solid #000}
+.avs{display:flex}.avs .av{margin-left:-10px}
+.tag{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid var(--line);font-size:12px}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.slide{flex:0 0 auto;width:220px;scroll-snap-align:start}
+.slide .shot{width:100%;justify-self:auto;border-radius:30px;padding:6px}
+.slide .shot img{border-radius:24px}
+.slide h3{margin:14px 0 4px;font-size:16px}.slide p{margin:0;color:var(--dim);font-size:14px}
+.galbar{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:#fff;font-size:18px;cursor:pointer}
+.chart{border-radius:26px;background:rgba(255,255,255,.04);border:1px solid var(--line);padding:18px;position:relative}
+.chart svg{width:100%;height:auto;display:block}
+.chart .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.big{font-size:28px;font-weight:600;letter-spacing:-.03em}.up{color:var(--green)}.down{color:#ff6b72}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.mod{padding:14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.mod b{display:block;font-size:14px}.mod span{font-size:12px;color:var(--dim)}
+@media(max-width:600px){.mods{grid-template-columns:minmax(0,1fr)}.slide{width:190px}}
+@media(max-width:860px){#collect .grid3{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hero .wrap,.split{grid-template-columns:minmax(0,1fr)}.phones{height:440px}.links{display:none}.grid3,.steps{grid-template-columns:minmax(0,1fr)}.shot{order:-1}}
+@media(max-width:600px){#founders .steps{grid-template-columns:minmax(0,1fr)!important}.phones{height:400px}.phone{width:190px}.p1{left:0}.p2{right:0}nav .btn{display:none}}
+@media(prefers-reduced-motion:reduce){.glow i,.p1,.p2{animation:none}.cd{animation:none!important;opacity:1!important}html{scroll-behavior:auto}}
+
+/* motion + visuals */
+.art{position:relative;height:clamp(380px,44vw,560px);display:grid;place-items:center}
+.art .halo{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(63,214,154,.16),rgba(242,123,181,.08) 45%,transparent 70%);animation:breathe 6s ease-in-out infinite}
+.art .ring{position:absolute;width:86%;aspect-ratio:1;border-radius:50%;border:1px dashed rgba(255,255,255,.08);animation:spin 60s linear infinite}
+.art svg.cat{position:relative;width:min(78%,440px);overflow:visible}
+.cat .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s .3s cubic-bezier(.6,0,.2,1) forwards}
+.cat .cdl{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);animation:grow .7s 1.9s cubic-bezier(.3,1.4,.5,1) forwards,candle 3s 2.6s ease-in-out infinite}
+.cat .wick{opacity:0;animation:fadein .4s 2.2s forwards}
+.cat .eye{transform-box:fill-box;transform-origin:center;opacity:0;animation:fadein .8s 1.2s forwards,blink 5.5s 3s infinite}
+.cat .eye.r{animation-delay:1.2s,3.05s}
+.cat .eye.l path{filter:drop-shadow(0 0 2.5px #F27BB5)}.cat .eye.r path{filter:drop-shadow(0 0 2.5px #3FD69A)}
+.fl{position:absolute;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:rgba(20,20,22,.7);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;animation:pop .6s forwards,bob 6s ease-in-out infinite}
+.fl i{font-style:normal}.f1 i{color:var(--pink)}.f4 i,.f5 i{color:var(--green)}
+.f1{left:4%;top:16%;animation-delay:2.4s,2.4s}.f2{right:2%;top:10%;animation-delay:2.6s,1s}.f3{right:0;bottom:22%;animation-delay:2.8s,3s}.f4{left:0;bottom:16%;animation-delay:3s,.5s}.f5{left:44%;bottom:2%;animation-delay:3.2s,2s}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes grow{to{transform:scaleY(1)}}@keyframes fadein{to{opacity:1}}
+@keyframes candle{50%{transform:scaleY(1.12)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes bob{50%{translate:0 -8px}}@keyframes breathe{50%{transform:scale(1.06);opacity:.8}}@keyframes spin{to{transform:rotate(1turn)}}
+.pill .dot{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(63,214,154,.05)}}
+.strip{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.strip .track{display:flex;gap:40px;width:max-content;padding-block:18px;animation:marq 36s linear infinite}
+.strip .track span{white-space:nowrap}.strip .track span::before{content:'✦';color:var(--pink);margin-right:40px;opacity:.6}
+@keyframes marq{to{transform:translateX(-50%)}}
+.card{transition:transform .3s,border-color .3s,background .3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+.card .ico{margin-bottom:16px}
+.vault{position:relative;height:340px;margin-top:28px;border-radius:30px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 120%,rgba(63,214,154,.18),transparent 60%),rgba(255,255,255,.03);overflow:hidden;display:flex;justify-content:center;gap:24px;padding-top:40px}
+.vault .ph{width:180px;aspect-ratio:390/844;border-radius:30px;padding:6px;background:#111;border:1px solid rgba(255,255,255,.14);flex:none}
+.vault .ph img{width:100%;height:100%;object-fit:cover;border-radius:24px;display:block;pointer-events:none}
+.vault .ph:nth-child(1){transform:rotate(-8deg) translateY(30px)}.vault .ph:nth-child(3){transform:rotate(8deg) translateY(30px)}
+.vault::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);transform:translateX(-100%);animation:sheen 5s ease-in-out infinite}
+@keyframes sheen{60%,100%{transform:translateX(100%)}}
+.lock{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;z-index:2;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55))}
+.lock .ic{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px)}
+.lock b{font-size:20px}.lock span{color:var(--dim);font-size:14px}
+.circle{background-size:200% 200%;animation:shift 12s ease-in-out infinite alternate}@keyframes shift{to{background-position:100% 100%}}
+html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+.grid3 .rv:nth-child(2){transition-delay:.1s}.grid3 .rv:nth-child(3){transition-delay:.2s}
+.social{display:inline-flex;align-items:center;gap:8px}
+@media(max-width:860px){.art{height:400px}.vault .ph:nth-child(1),.vault .ph:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){.cat .ln{stroke-dashoffset:0;animation:none}.cat .cdl{transform:none;animation:none}.cat .wick,.cat .eye,.fl{opacity:1;animation:none}.art .halo,.art .ring,.strip .track,.vault::after,.circle,.pill .dot{animation:none}html.js .rv{opacity:1;transform:none;transition:none}}
+
+/* trust + why */
+.tsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.ladder{position:relative;display:grid;gap:14px;padding:28px;border-radius:30px;border:1px solid var(--line);background:radial-gradient(ellipse at 0% 100%,rgba(63,214,154,.14),transparent 60%),rgba(255,255,255,.03)}
+.ladder .rail{position:absolute;left:51px;top:46px;bottom:46px;width:2px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.ladder .rail i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,var(--green),var(--pink));transition:height 2.2s cubic-bezier(.4,0,.2,1) .3s}
+.ladder.in .rail i{height:100%}
+.rung{position:relative;display:flex;align-items:center;gap:16px;padding:10px 14px;border-radius:18px;opacity:.35;transition:opacity .5s,background .5s}
+.rung .b{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:#0d0d0f;border:1px solid var(--line);font-weight:600;font-size:14px;transition:border-color .5s,box-shadow .5s}
+.rung b{font-size:17px;font-weight:600}.rung small{display:block;color:var(--faint);font-size:13px}
+.ladder.in .rung{opacity:1}
+.ladder.in .rung .b{border-color:rgba(63,214,154,.6);box-shadow:0 0 18px rgba(63,214,154,.25)}
+.ladder.in .rung.top{background:linear-gradient(90deg,rgba(242,123,181,.14),transparent)}
+.ladder.in .rung.top .b{border-color:var(--pink);box-shadow:0 0 24px rgba(242,123,181,.45);color:var(--pink)}
+.ladder .rung:nth-child(6){transition-delay:.3s}.ladder .rung:nth-child(5){transition-delay:.7s}.ladder .rung:nth-child(4){transition-delay:1.1s}.ladder .rung:nth-child(3){transition-delay:1.5s}.ladder .rung:nth-child(2){transition-delay:1.9s}
+.ladder .rung .b{transition-delay:inherit}
+.nobuy{display:inline-flex;align-items:center;gap:8px;margin-top:22px;height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(242,123,181,.4);background:rgba(242,123,181,.08);font-size:14px;font-weight:500}
+.ticks{display:grid;gap:10px;margin-top:24px}
+.ticks div{display:flex;gap:10px;align-items:flex-start;color:var(--dim)}.ticks div::before{content:'✓';color:var(--green);font-weight:700}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+.why .card{min-height:220px;display:flex;flex-direction:column}
+.why .n{font-size:44px;font-weight:600;letter-spacing:-.04em;line-height:1;background:linear-gradient(135deg,#fff,rgba(255,255,255,.25));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:36px}
+.why .rv:nth-child(2){transition-delay:.1s}.why .rv:nth-child(3){transition-delay:.2s}.why .rv:nth-child(4){transition-delay:.3s}
+@media(max-width:960px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.tsplit{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.why{grid-template-columns:minmax(0,1fr)}.why .card{min-height:0}}
+@media(prefers-reduced-motion:reduce){.ladder .rail i{transition:none}.rung,.rung .b{transition:none}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+    <symbol id="mark" viewBox="17 4 66 56">
+      <path d="M21 31 L27.5 16.5 L35 23.5 L50 20.5 L65 22 L69.8 18.5" fill="none" stroke="url(#fade)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="73" y1="5.5" x2="73" y2="30" stroke="#3FD69A" stroke-width=".8" stroke-linecap="round"/>
+      <rect x="70.6" y="11" width="4.8" height="13" rx="1.4" fill="#3FD69A"/>
+      <g transform="rotate(14 38.5 48)"><path d="M31 48 Q38.5 43.6 46 48 Q38.5 50.8 31 48 Z" fill="#F27BB5"/></g>
+      <g transform="rotate(-14 61.5 48)"><path d="M54 48 Q61.5 43.6 69 48 Q61.5 50.8 54 48 Z" fill="#3FD69A"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg width="38" height="32" aria-hidden="true"><use href="#mark"/></svg>wen date</a>
+    <div class="links"><a href="#ways">Three ways in</a><a href="#trust">Trust</a><a href="#safety">Safety</a><a href="#faq">FAQ</a><a class="social" href="https://x.com/wendateapp" rel="noopener" aria-label="Wen Date on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a></div>
+    <a class="btn sm" href="#join">Apply</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
+  <div class="wrap">
+    <div id="join">
+      <div class="pill"><span class="dot"></span>Launching worldwide · invite-only</div>
+      <h1>Meet people who move markets.</h1>
+      <p class="lead">Dating, friends and connections for crypto investors, traders and builders. Private by default, verified by design.</p>
+      <form id="wl" novalidate>
+        <input id="email" type="email" autocomplete="email" placeholder="you@email.com" aria-label="Email" required>
+        <span class="lbl">I'm here for</span>
+        <div class="row" id="modes" role="group" aria-label="I'm here for">
+          <button type="button" class="chip" aria-pressed="true" data-v="Dating">Dating</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Friends">Friends</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Networking">Networking</button>
+        </div>
+        <div class="row">
+          <input id="city" style="flex:1 1 180px" placeholder="Your city" aria-label="City" autocomplete="address-level2">
+          <input id="invite" style="flex:1 1 160px" placeholder="Invite code (optional)" aria-label="Invite code">
+        </div>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn" type="submit">Apply for an invite</button>
+        <span class="note">18+ only. We review every application and only use your email to send your invite. <a href="/privacy.html">Privacy notice</a>.</span>
+      </form>
+      <div class="done" id="done" aria-live="polite">
+        <h3>Application received.</h3>
+        <p style="color:var(--dim);margin:0" id="doneTxt">We'll email you if your invite is approved.</p>
+        <div class="code"><b id="myCode">WEN-0000</b><button class="btn ghost sm" type="button" id="copy">Copy</button></div>
+        <p class="note" style="margin:10px 0 0">Share your code. Every friend who applies moves you up the list.</p>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="halo"></div><div class="ring"></div>
+      <svg class="cat" viewBox="17 4 66 56">
+        <path class="ln" pathLength="1" d="M21 31 L27.5 16.5 L35 23.5 L50 20.5 L65 22 L69.8 18.5" fill="none" stroke="url(#fade)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <line class="wick" x1="73" y1="5.5" x2="73" y2="30" stroke="#3FD69A" stroke-width=".7" stroke-linecap="round"/>
+        <rect class="cdl" x="70.6" y="11" width="4.8" height="13" rx="1.4" fill="#3FD69A" style="filter:drop-shadow(0 0 2px #3FD69A)"/>
+        <g class="eye l"><g transform="rotate(14 38.5 48)"><path d="M31 48 Q38.5 43.6 46 48 Q38.5 50.8 31 48 Z" fill="#F27BB5"/></g></g>
+        <g class="eye r"><g transform="rotate(-14 61.5 48)"><path d="M54 48 Q61.5 43.6 69 48 Q61.5 50.8 54 48 Z" fill="#3FD69A"/></g></g>
+      </svg>
+      <span class="fl f1"><i>♥</i>Dating</span>
+      <span class="fl f2"><i>✦</i>Friends</span>
+      <span class="fl f3"><i>⇄</i>Networking</span>
+      <span class="fl f4"><i>✓</i>Verified</span>
+      <span class="fl f5"><i>●</i>gm</span>
+    </div>
+  </div>
+</header>
+
+<div class="strip" aria-label="Cities"><div class="track"><span><b>Dubai</b></span><span><b>Lisbon</b></span><span><b>Miami</b></span><span><b>London</b></span><span><b>New York</b></span><span><b>Singapore</b></span><span><b>Berlin</b></span><span><b>Hong Kong</b></span><span><b>Zurich</b></span><span><b>Bangkok</b></span><span><b>Dubai</b></span><span><b>Lisbon</b></span><span><b>Miami</b></span><span><b>London</b></span><span><b>New York</b></span><span><b>Singapore</b></span><span><b>Berlin</b></span><span><b>Hong Kong</b></span><span><b>Zurich</b></span><span><b>Bangkok</b></span></div></div>
+
+<section id="ways">
+  <div class="wrap">
+    <div class="kick rv">One app, three ways in</div>
+    <h2 class="rv">Date, make friends, or build your network.</h2>
+    <div class="grid3" style="margin-top:28px">
+      <div class="card rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="#F27BB5"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.3 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.7 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></div><span class="tag">Dating</span><h3 style="margin-top:14px">Meet people who get your world.</h3><p>Verified members who live the same markets you do.</p></div>
+      <div class="card rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.4 0 4 1.5 4.6 4.5"/></svg></div><span class="tag">Friends</span><h3 style="margin-top:14px">Find your crypto crew.</h3><p>At home or wherever you land next.</p></div>
+      <div class="card rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3FD69A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></div><span class="tag">Networking</span><h3 style="margin-top:14px">Warm intros, not cold DMs.</h3><p>Founders, investors, traders and builders.</p></div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section id="trust" style="padding-top:0">
+  <div class="wrap tsplit">
+    <div>
+      <div class="kick rv">Trust levels</div>
+      <h2 class="rv">Trust you earn.<br>Never trust you buy.</h2>
+      <p class="lead rv" style="max-width:40ch">On Wen Date your reputation grows with how you show up, in the app and in real life. The more people can count on you, the further your profile goes.</p>
+      <div class="ticks rv">
+        <div>Higher trust, more people see you first</div>
+        <div>No public star ratings of people, ever</div>
+        <div>Built so fakes and scammers can't climb</div>
+      </div>
+      <div class="nobuy rv"><span style="color:var(--pink)">✦</span>Badges, levels and trust can never be bought.</div>
+    </div>
+    <div class="ladder rv" aria-label="Trust levels from New to Ambassador">
+      <div class="rail"><i></i></div>
+      <div class="rung top"><span class="b">5</span><div><b>Ambassador</b><small>The ones everyone vouches for</small></div></div>
+      <div class="rung"><span class="b">4</span><div><b>Highly trusted</b><small>Proven, again and again</small></div></div>
+      <div class="rung"><span class="b">3</span><div><b>Trusted</b><small>Shows up and keeps it real</small></div></div>
+      <div class="rung"><span class="b">2</span><div><b>Verified</b><small>A real person, confirmed</small></div></div>
+      <div class="rung"><span class="b">1</span><div><b>New</b><small>Everyone starts here</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="why" style="padding-top:0">
+  <div class="wrap">
+    <div class="kick rv">Why Wen Date</div>
+    <h2 class="rv">Easy to join. Impossible to fake.</h2>
+    <div class="why">
+      <div class="card rv"><span class="n">01</span><h3>Made inside crypto</h3><p>Built by a founder who lives on CT and trades every day, not a dating company guessing what we want.</p></div>
+      <div class="card rv"><span class="n">02</span><h3>The network is the product</h3><p>Every verified member makes it better for the next one. A community can't be copied, only joined.</p></div>
+      <div class="card rv"><span class="n">03</span><h3>Real life first</h3><p>Wen Date Nights in crypto cities, around the conferences that matter.</p></div>
+      <div class="card rv"><span class="n">04</span><h3>Status that's earned</h3><p>Founding badges and trust levels go to people who show up. Nobody can pay their way in.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="safety" style="padding-top:0">
+  <div class="wrap">
+    <div class="kick rv">Safety first</div>
+    <h2 class="rv">Built so nobody pitches you a token.</h2>
+    <div class="grid3" style="margin-top:28px">
+      <div class="card rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3FD69A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Verified members only</h3><p>Every member is a real, verified person.</p></div>
+      <div class="card rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F27BB5" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h3>Scam protection built in</h3><p>Designed from day one to keep scammers out.</p></div>
+      <div class="card rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Private by default</h3><p>You decide what others see. Always.</p></div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="more" style="padding-top:0">
+  <div class="wrap">
+    <div class="kick rv">For members</div>
+    <h2 class="rv">More is waiting inside.</h2>
+    <div class="vault rv" aria-label="Members-only preview">
+      <div class="ph"><img src="peek-2.jpg" alt=""></div><div class="ph"><img src="peek-1.jpg" alt=""></div><div class="ph"><img src="peek-2.jpg" alt=""></div>
+      <div class="lock"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><b>Members only</b><span>Get approved to see inside.</span></div>
+    </div>
+    <div class="grid3" style="margin-top:28px">
+      <div class="card rv"><span class="tag">Coming soon</span><h3 style="margin-top:14px">Markets</h3><p>Talk markets with people who trade.</p></div>
+      <div class="card rv"><span class="tag">Coming soon</span><h3 style="margin-top:14px">Founders &amp; investors</h3><p>Private and invite-only.</p></div>
+      <div class="card rv"><span class="tag">Coming soon</span><h3 style="margin-top:14px">Collect</h3><p>Your shelf, on your profile.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="circle" style="padding-top:0">
+  <div class="wrap">
+    <div class="circle rv">
+      <div class="kick rv">Founding Circle</div>
+      <h2 class="rv">The first members shape the room.</h2>
+      <p class="lead" style="max-width:46ch">Approved founding members get perks that never come back.</p>
+      <div class="perks"><span>Founding badge on your profile</span><span>3 invites to skip the line</span><span>Premium free for the first month</span><span>Invites to Wen Date Nights</span></div>
+      <a class="btn" href="#join">Apply now</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap" style="max-width:860px">
+    <div class="kick rv">FAQ</div>
+    <h2 class="rv">Good questions.</h2>
+    <div style="margin-top:24px">
+      <details><summary>Who can join?</summary><p>Anyone 18+ who's into crypto, from newcomers to full-time traders and founders. Joining is free; we review every application.</p></details>
+      <details><summary>Do I need to connect a wallet?</summary><p>No. Nothing in Wen Date ever needs your keys or a transaction.</p></details>
+      <details><summary>Can I stay anonymous?</summary><p>Your CT alias is welcome. Everyone is still verified privately, so the people you meet are real.</p></details>
+      <details><summary>When and where does it launch?</summary><p>Worldwide, in English, invite-only at the start. Apply and we'll email you when your invite is ready.</p></details>
+      <details><summary>Is this financial advice?</summary><p>No. Wen Date is a social app, and nothing in it is investment advice.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" style="font-size:15px"><svg width="30" height="26" aria-hidden="true"><use href="#mark"/></svg>wen date</a>
+    <span>© 2026 Wen Date · team@wendate.app</span>
+    <nav aria-label="Legal"><a href="/privacy.html">Privacy</a><a class="social" href="https://x.com/wendateapp" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>@wendateapp</a><a href="mailto:team@wendate.app">Contact</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = (s) => document.querySelector(s);
+  const modes = new Set(['Dating']);
+  document.querySelectorAll('#modes .chip').forEach((b) => b.addEventListener('click', () => {
+    const v = b.dataset.v;
+    if (modes.has(v) && modes.size > 1) modes.delete(v); else modes.add(v);
+    document.querySelectorAll('#modes .chip').forEach((c) => c.setAttribute('aria-pressed', String(modes.has(c.dataset.v))));
+  }));
+  const show = (code, city) => {
+    $('#wl').style.display = 'none';
+    $('#done').classList.add('on');
+    $('#myCode').textContent = code;
+    $('#doneTxt').textContent = city ? `We'll email you when your invite for ${city} is ready.` : `We'll email you if your invite is approved.`;
+  };
+  try { const saved = JSON.parse(localStorage.getItem('wendate-wl') || 'null'); if (saved && saved.code) show(saved.code, saved.city); } catch (e) {}
+  $('#email').addEventListener('input', () => { $('#err').textContent = ''; });
+  $('#wl').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = $('#email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $('#err').textContent = 'Enter a valid email first.'; $('#email').focus(); return; }
+    const city = $('#city').value.trim().slice(0, 40);
+    const code = 'WEN-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    const fd = new FormData();
+    fd.append('entry.1863410234', email);
+    fd.append('entry.885378801', [...modes].join(', '));
+    fd.append('entry.204221878', city);
+    fd.append('entry.1244066014', $('#invite').value.trim().slice(0, 30));
+    fd.append('entry.243738466', code);
+    const btn = $('#wl button[type=submit]'); btn.disabled = true; btn.textContent = 'Joining…';
+    fetch('https://docs.google.com/forms/d/e/1FAIpQLSd0aSrYZApSU7UeolafDRKgkCj6C3v1qsNXG4SKwfg8d3PtRg/formResponse', { method: 'POST', mode: 'no-cors', body: fd })
+      .then(() => {
+        try { localStorage.setItem('wendate-wl', JSON.stringify({ code, city })); } catch (err) {}
+        show(code, city);
+      })
+      .catch(() => { $('#err').textContent = 'Something went wrong. Check your connection and try again.'; btn.disabled = false; btn.textContent = 'Apply for an invite'; });
+  });
+  document.querySelectorAll('.arrows button').forEach((b) => b.addEventListener('click', () => {
+    const g = document.getElementById(b.dataset.g); const w = g.querySelector('.slide').getBoundingClientRect().width + 16;
+    g.scrollBy({ left: Number(b.dataset.d) * w * 2, behavior: 'smooth' });
+  }));
+  document.querySelectorAll('.gal').forEach((g) => g.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); g.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * 236, behavior: 'smooth' }); }
+  }));
+  const svg = document.getElementById('candles');
+  if (svg) {
+    let p = 88, out = '', seed = 7; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    const data = []; for (let i = 0; i < 36; i++) { const o = p; const c = o + (rnd() - 0.42) * 3.2; const h = Math.max(o, c) + rnd() * 1.6; const l = Math.min(o, c) - rnd() * 1.6; data.push([o, h, l, c]); p = c; }
+    const hi = Math.max(...data.map((d) => d[1])), lo = Math.min(...data.map((d) => d[2])); const y = (v) => 240 - ((v - lo) / (hi - lo)) * 220;
+    for (let k = 0; k < 4; k++) out += `<line x1="0" x2="600" y1="${20 + k * 70}" y2="${20 + k * 70}" stroke="rgba(255,255,255,.06)"/>`;
+    data.forEach((d, i) => { const x = 10 + i * 16.4; const up = d[3] >= d[0]; const col = up ? '#3FD69A' : '#ff6b72';
+      out += `<g class="cd" style="opacity:0;animation:cin .4s ease forwards ${i * 0.03}s"><line x1="${x + 5}" x2="${x + 5}" y1="${y(d[1])}" y2="${y(d[2])}" stroke="${col}" stroke-width="1.4"/><rect x="${x}" y="${Math.min(y(d[0]), y(d[3]))}" width="10" height="${Math.max(2, Math.abs(y(d[0]) - y(d[3])))}" rx="2" fill="${col}"/></g>`; });
+    svg.innerHTML = out;
+  }
+  $('#copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('#myCode').textContent); $('#copy').textContent = 'Copied'; } catch (err) { $('#copy').textContent = 'Select and copy'; }
+  });
+}
+</script>
+<script>
+(function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});els.forEach(function(e){io.observe(e)})})();
+</script>
+</body>
+</html>
