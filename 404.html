@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Wen Date</title><meta name="robots" content="noindex">
+<script>
+(function(){
+  var m = location.pathname.match(/^\/invite\/([A-Za-z0-9-]{4,20})\/?$/);
+  location.replace(m ? '/?invite=' + encodeURIComponent(m[1].toUpperCase()) : '/');
+})();
+</script></head>
+<body style="background:#000;color:#fff;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0">
+<p><a href="/" style="color:#fff">Go to wendate.app</a></p>
+</body></html>

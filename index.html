@@ -97,6 +97,9 @@
 .who span{height:40px;display:inline-flex;align-items:center;gap:9px;padding:0 16px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:14px;white-space:nowrap}
 .who span i{width:8px;height:8px;border-radius:50%}
 @media(prefers-reduced-motion:reduce){.vz *,.vz::after,.who .t{animation:none!important;opacity:1!important;filter:none!important}.card,.card:hover{transform:none}}
+.invbox{margin:0 0 16px;padding:14px 16px;border-radius:18px;background:rgba(63,214,154,.08);border:1px solid rgba(63,214,154,.35)}
+.invbox p{margin:6px 0 0;color:var(--dim);font-size:14px;line-height:1.5}.invbox .sm{font-size:13px}.invbox a{color:#fff}
+.invbox .ic{color:#fff;font-weight:600;letter-spacing:1.5px}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23000%22/%3E%3Ccircle cx=%2238%22 cy=%2248%22 r=%2210%22 fill=%22%23F27BB5%22/%3E%3Ccircle cx=%2262%22 cy=%2248%22 r=%2210%22 fill=%22%233FD69A%22/%3E%3C/svg%3E">
 <style>
@@ -318,6 +321,11 @@ html.js .rv.in{opacity:1;transform:none}
       <div class="pill"><span class="dot"></span>Launching worldwide · invite-only</div>
       <h1>Meet people who move markets.</h1>
       <p class="lead">Dating, friends and connections for crypto investors, traders and builders. Private by default, verified by design.</p>
+      <div class="invbox" id="invbox" hidden>
+        <b>You've been invited 🎟</b>
+        <p>A member sent you code <span id="invcode" class="ic"></span>. It skips the waitlist.</p>
+        <p class="sm">Have the app? <a id="invopen" href="#">Open the invite in Wen Date</a> or type the code after you sign up, and you are in straight away. No app yet? Apply below, your code is already filled in.</p>
+      </div>
       <form id="wl" novalidate>
         <input id="email" type="email" autocomplete="email" placeholder="you@email.com" aria-label="Email" required>
         <span class="lbl">I'm here for</span>
@@ -331,6 +339,7 @@ html.js .rv.in{opacity:1;transform:none}
           <input id="invite" style="flex:1 1 160px" placeholder="Invite code (optional)" aria-label="Invite code">
         </div>
         <div class="hp" aria-hidden="true"><label>Company <input id="company" name="company" tabindex="-1" autocomplete="off"></label></div>
+        <div id="ts" style="min-height:0"></div>
         <div class="err" id="err" role="alert"></div>
         <button class="btn" type="submit">Apply for an invite</button>
         <span class="note">18+ only. We review every application and only use your email to send your invite. <a href="/privacy.html">Privacy notice</a>.</span>
@@ -540,7 +549,7 @@ html.js .rv.in{opacity:1;transform:none}
     const ERR = { email: 'Enter a valid email first.', disposable: 'Please use an email you check. Throwaway addresses can’t get invites.', links: 'City and invite code can’t contain links.', captcha: 'Please try again in a moment.', rate: 'Too many applications from this network. Try again later.' };
     fetch('https://groutuedegvjzahjeiop.supabase.co/functions/v1/apply', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, modes: [...modes], city, invite, company: $('#company').value, ms: Date.now() - t0 }),
+      body: JSON.stringify({ email, modes: [...modes], city, invite, company: $('#company').value, ms: Date.now() - t0, turnstile: window.__ts || '' }),
     })
       .then(async (r) => {
         const j = await r.json().catch(() => ({}));
@@ -578,6 +587,27 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 </script>
 <script>
 document.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+</script>
+<script>
+// Invite links: wendate.app/invite/CODE (GitHub Pages sends unknown paths to 404.html, which forwards here as ?invite=CODE)
+(function(){
+  var q = new URLSearchParams(location.search).get('invite') || (location.pathname.match(/\/invite\/([A-Za-z0-9-]{4,20})/) || [])[1] || '';
+  q = q.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 20);
+  if (!q) return;
+  var box = document.getElementById('invbox'); if (!box) return;
+  box.hidden = false;
+  document.getElementById('invcode').textContent = q;
+  document.getElementById('invopen').href = 'wendate://invite/' + encodeURIComponent(q);
+  var f = document.getElementById('invite'); if (f) f.value = q;
+  try { history.replaceState(null, '', '/?invite=' + encodeURIComponent(q)); } catch (e) {}
+})();
+// Cloudflare Turnstile: switched on by putting the site key here (the secret lives in Supabase as TURNSTILE_SECRET).
+(function(){
+  var KEY = '';
+  if (!KEY) return;
+  window.onTs = function(){ window.turnstile.render('#ts', { sitekey: KEY, theme: 'dark', appearance: 'interaction-only', callback: function(t){ window.__ts = t; } }); };
+  var s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTs'; s.async = true; document.head.appendChild(s);
+})();
 </script>
 </body>
 </html>
