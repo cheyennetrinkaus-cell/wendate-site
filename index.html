@@ -22,7 +22,82 @@
 <link rel="apple-touch-icon" href="/icon-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Wen Date","url":"https://wendate.app/","logo":"https://wendate.app/icon-512.png","email":"team@wendate.app","sameAs":["https://x.com/wendateapp"]},{"@type":"WebSite","name":"Wen Date","alternateName":"WenDate","url":"https://wendate.app/"}]}</script>
 <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
+<style>@font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* ---- animated card scenes (no product details, just the feeling) ---- */
+.vz{position:relative;height:132px;border-radius:18px;background:radial-gradient(120% 100% at 50% 0%,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid var(--line);margin-bottom:18px;overflow:hidden}
+.vz>*{position:absolute}
+.card{position:relative;transition:border-color .3s,transform .3s}
+.card::after{content:'';position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(242,123,181,.16),transparent 60%)}
+.card:hover{border-color:rgba(255,255,255,.2);transform:translateY(-3px)}.card:hover::after{opacity:1}
+.vz .av{width:46px;height:46px;border-radius:50%;border:2px solid #000;box-shadow:0 8px 22px rgba(0,0,0,.55)}
+/* dating: two people meet, gm, heart */
+.vz-date .a,.vz-date .b{left:calc(50% - 23px);top:44px}
+.vz-date .a{background:linear-gradient(140deg,#D9AA97,#4A3570);animation:mL 4.4s cubic-bezier(.6,0,.3,1) infinite}
+.vz-date .b{background:linear-gradient(140deg,#8FC8FF,#2F6A58);animation:mR 4.4s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes mL{0%,6%{transform:translateX(-120px);opacity:0}20%{opacity:1}44%,82%{transform:translateX(-27px);opacity:1}100%{transform:translateX(-27px);opacity:0}}
+@keyframes mR{0%,6%{transform:translateX(120px);opacity:0}20%{opacity:1}44%,82%{transform:translateX(27px);opacity:1}100%{transform:translateX(27px);opacity:0}}
+.vz-date .h{left:calc(50% - 14px);top:12px;width:28px;height:28px;opacity:0;animation:hp 4.4s ease infinite}
+@keyframes hp{0%,46%{opacity:0;transform:translateY(18px) scale(.3)}56%{opacity:1;transform:translateY(0) scale(1.2)}62%,82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-8px)}}
+.vz-date .gm{left:50%;top:96px;font-size:12px;font-weight:600;color:#03140D;background:var(--green);padding:2px 10px;border-radius:999px;opacity:0;animation:gm 4.4s ease infinite}
+@keyframes gm{0%,60%{opacity:0;transform:translate(-50%,6px)}68%,84%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+/* friends: your crew orbits around you */
+.vz-orb .ring{left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;border:1px dashed rgba(255,255,255,.16);animation:spin 22s linear infinite}
+.vz-orb .ring i{position:absolute;width:24px;height:24px;border-radius:50%;border:2px solid #000}
+.vz-orb .ring i:nth-child(1){left:40px;top:-12px;background:linear-gradient(140deg,#F7C548,#5A4310)}
+.vz-orb .ring i:nth-child(2){left:92px;top:40px;background:linear-gradient(140deg,#A98BFF,#2A1F4A)}
+.vz-orb .ring i:nth-child(3){left:40px;top:92px;background:linear-gradient(140deg,#3FD69A,#1E3A2E)}
+.vz-orb .ring i:nth-child(4){left:-12px;top:40px;background:linear-gradient(140deg,#F27BB5,#4A2030)}
+.vz-orb .me{left:calc(50% - 23px);top:43px;background:linear-gradient(140deg,#fff,#8FC8FF)}
+.vz-orb .pulse{left:calc(50% - 23px);top:43px;width:46px;height:46px;border-radius:50%;border:2px solid var(--green);animation:ripple 2.4s ease-out infinite}
+@keyframes ripple{from{transform:scale(1);opacity:.8}to{transform:scale(2.6);opacity:0}}
+/* networking: two cards meet, intro accepted */
+.vz-net .c{top:34px;width:92px;height:56px;border-radius:12px;border:1px solid rgba(255,255,255,.18);padding:9px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.vz-net .c::before{content:'';position:absolute;left:9px;top:9px;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.75)}
+.vz-net .c::after{content:'';position:absolute;left:9px;bottom:10px;width:56px;height:6px;border-radius:9px;background:rgba(255,255,255,.35);box-shadow:0 -10px 0 -1px rgba(255,255,255,.18)}
+.vz-net .c1{left:calc(50% - 46px);background:linear-gradient(140deg,#2F6A58,#111);animation:nL 4.6s cubic-bezier(.6,0,.3,1) infinite}
+.vz-net .c2{left:calc(50% - 46px);background:linear-gradient(140deg,#4A3570,#111);animation:nR 4.6s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes nL{0%,8%{transform:translateX(-70px) rotate(-8deg)}40%,84%{transform:translateX(-34px) rotate(-4deg)}100%{transform:translateX(-70px) rotate(-8deg)}}
+@keyframes nR{0%,8%{transform:translateX(70px) rotate(8deg)}40%,84%{transform:translateX(34px) rotate(4deg)}100%{transform:translateX(70px) rotate(8deg)}}
+.vz-net .ok{left:50%;bottom:12px;font-size:12px;font-weight:600;color:#03140D;background:var(--green);padding:2px 10px;border-radius:999px;white-space:nowrap;opacity:0;animation:gm 4.6s ease infinite}
+.vz-net .sw{left:calc(50% - 13px);top:49px;width:26px;height:26px;border-radius:50%;background:#000;border:1px solid var(--line);display:grid;place-items:center;z-index:2;animation:breathe 2.3s ease-in-out infinite}
+/* verified: private face check */
+.vz-ver .face{left:calc(50% - 40px);top:24px;width:80px;height:80px;border-radius:50%;border:2px solid rgba(63,214,154,.45);background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.28) 0 15px,transparent 16px),radial-gradient(ellipse 34px 26px at 50% 104%,rgba(255,255,255,.22) 0 99%,transparent 100%)}
+.vz-ver .scan{left:calc(50% - 50px);width:100px;height:2px;background:var(--green);box-shadow:0 0 14px var(--green);animation:scan 3.6s ease-in-out infinite}
+@keyframes scan{0%{top:22px;opacity:0}8%{opacity:1}42%{top:104px;opacity:1}50%,100%{top:104px;opacity:0}}
+.vz-ver .ok{left:calc(50% + 22px);top:22px;width:26px;height:26px;border-radius:50%;background:var(--green);display:grid;place-items:center;opacity:0;animation:okp 3.6s ease infinite}
+@keyframes okp{0%,46%{opacity:0;transform:scale(.3)}54%{opacity:1;transform:scale(1.2)}60%,90%{opacity:1;transform:scale(1)}100%{opacity:0}}
+/* scam: the pitch gets caught */
+.vz-scam .msg{left:16px;right:44px;top:20px;padding:9px 12px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.09);font-size:12px;line-height:1.35;color:rgba(255,255,255,.85);animation:sc 4.8s ease infinite}
+@keyframes sc{0%,6%{opacity:0;transform:translateY(8px);filter:none}14%,40%{opacity:1;transform:none;filter:none}52%,88%{opacity:.5;filter:blur(3px)}100%{opacity:0;filter:blur(3px)}}
+.vz-scam .flag{left:16px;right:16px;bottom:14px;padding:7px 12px;border-radius:12px;background:rgba(229,72,77,.14);border:1px solid rgba(229,72,77,.45);color:#ff9ea2;font-size:12px;font-weight:500;opacity:0;animation:fl 4.8s ease infinite}
+@keyframes fl{0%,44%{opacity:0;transform:translateY(12px)}54%,88%{opacity:1;transform:none}100%{opacity:0}}
+/* private: you choose what shows */
+.vz-priv .row{left:16px;right:16px;height:30px;border-radius:10px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:12px;color:var(--faint)}
+.vz-priv .row b{font-weight:500;color:#fff;transition:none}
+.vz-priv .r1{top:16px}.vz-priv .r2{top:51px}.vz-priv .r3{top:86px}
+.vz-priv .r1 b{animation:hide 4.5s ease infinite}.vz-priv .r2 b{animation:hide 4.5s ease .5s infinite}.vz-priv .r3 b{animation:hide 4.5s ease 1s infinite}
+@keyframes hide{0%,25%{filter:none;opacity:1}40%,85%{filter:blur(5px);opacity:.5}100%{filter:none;opacity:1}}
+/* members-only teasers */
+.vz-mkt .k{bottom:22px;width:12px;border-radius:3px;transform-origin:bottom;animation:kk 3.2s ease-in-out infinite}
+@keyframes kk{0%{transform:scaleY(.15);opacity:.2}30%,80%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.15);opacity:.2}}
+.vz-deck .d{left:calc(50% - 70px);top:22px;width:140px;height:88px;border-radius:12px;background:linear-gradient(140deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid var(--line);filter:blur(1.5px)}
+.vz-deck .d2{transform:rotate(-7deg) translate(-26px,6px);opacity:.5}.vz-deck .d3{transform:rotate(7deg) translate(26px,6px);opacity:.5}
+.vz-deck .lk{left:calc(50% - 20px);top:46px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;animation:breathe 2.6s ease-in-out infinite}
+.vz-deck::after,.vz-mkt::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);transform:translateX(-100%);animation:sheen 4.5s ease-in-out infinite}
+.vz-col .q{left:calc(50% - 32px);top:20px;width:64px;height:90px;border-radius:10px;border:1.5px solid rgba(255,255,255,.25);box-shadow:0 10px 22px rgba(0,0,0,.5)}
+.vz-col .q1{background:linear-gradient(160deg,#F7C54866,#111);animation:f1 4s cubic-bezier(.6,0,.3,1) infinite}
+.vz-col .q2{background:linear-gradient(160deg,#A98BFF66,#111);z-index:2}
+.vz-col .q3{background:linear-gradient(160deg,#B8B8BE66,#111);animation:f3 4s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes f1{0%,10%,100%{transform:none}35%,75%{transform:translateX(-58px) rotate(-10deg) translateY(6px)}}
+@keyframes f3{0%,10%,100%{transform:none}35%,75%{transform:translateX(58px) rotate(10deg) translateY(6px)}}
+/* who is inside: two marquee rows */
+.who{overflow:hidden;display:grid;gap:12px;margin-top:8px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.who .t{display:flex;gap:10px;width:max-content;animation:marq 40s linear infinite}
+.who .t.rev{animation-direction:reverse;animation-duration:48s}
+.who span{height:40px;display:inline-flex;align-items:center;gap:9px;padding:0 16px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:14px;white-space:nowrap}
+.who span i{width:8px;height:8px;border-radius:50%}
+@media(prefers-reduced-motion:reduce){.vz *,.vz::after,.who .t{animation:none!important;opacity:1!important;filter:none!important}.card,.card:hover{transform:none}}
+</style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23000%22/%3E%3Ccircle cx=%2238%22 cy=%2248%22 r=%2210%22 fill=%22%23F27BB5%22/%3E%3Ccircle cx=%2262%22 cy=%2248%22 r=%2210%22 fill=%22%233FD69A%22/%3E%3C/svg%3E">
 <style>
 /* VOICE: calm, premium, a little playful (gm). Like the app: Raya meets Revolut.
@@ -292,9 +367,9 @@ html.js .rv.in{opacity:1;transform:none}
     <div class="kick rv">One app, three ways in</div>
     <h2 class="rv">Date, make friends, or build your network.</h2>
     <div class="grid3" style="margin-top:28px">
-      <div class="card rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="#F27BB5"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.3 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.7 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></div><span class="tag">Dating</span><h3 style="margin-top:14px">Meet people who get your world.</h3><p>Verified members who live the same markets you do.</p></div>
-      <div class="card rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.4 0 4 1.5 4.6 4.5"/></svg></div><span class="tag">Friends</span><h3 style="margin-top:14px">Find your crypto crew.</h3><p>At home or wherever you land next.</p></div>
-      <div class="card rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3FD69A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></div><span class="tag">Networking</span><h3 style="margin-top:14px">Warm intros, not cold DMs.</h3><p>Founders, investors, traders and builders.</p></div>
+      <div class="card rv"><div class="vz vz-date" aria-hidden="true"><i class="av a"></i><i class="av b"></i><svg class="h" viewBox="0 0 24 24" fill="#F27BB5"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.3 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.7 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg><span class="gm">gm ♥</span></div><span class="tag">Dating</span><h3 style="margin-top:14px">Meet people who get your world.</h3><p>Verified members who live the same markets you do.</p></div>
+      <div class="card rv"><div class="vz vz-orb" aria-hidden="true"><div class="ring"><i></i><i></i><i></i><i></i></div><i class="pulse"></i><i class="av me"></i></div><span class="tag">Friends</span><h3 style="margin-top:14px">Find your crypto crew.</h3><p>At home or wherever you land next.</p></div>
+      <div class="card rv"><div class="vz vz-net" aria-hidden="true"><i class="c c1"></i><i class="c c2"></i><span class="sw"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3FD69A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span><span class="ok">Intro accepted ✓</span></div><span class="tag">Networking</span><h3 style="margin-top:14px">Warm intros, not cold DMs.</h3><p>Founders, investors, traders and builders.</p></div>
     </div>
   </div>
 </section>
@@ -326,6 +401,17 @@ html.js .rv.in{opacity:1;transform:none}
   </div>
 </section>
 
+<section id="who" style="padding-top:0">
+  <div class="wrap">
+    <div class="kick rv">Who you meet</div>
+    <h2 class="rv">Your kind of people, in one place.</h2>
+  </div>
+  <div class="who rv" aria-label="Kinds of members">
+    <div class="t"><span><i style="background:#3FD69A"></i>Day traders</span><span><i style="background:#F27BB5"></i>Founders</span><span><i style="background:#8FC8FF"></i>Builders</span><span><i style="background:#F7C548"></i>Collectors</span><span><i style="background:#A98BFF"></i>Angels &amp; VCs</span><span><i style="background:#E9C77E"></i>Gold &amp; FX traders</span><span><i style="background:#3FD69A"></i>Nasdaq bulls</span><span><i style="background:#F27BB5"></i>NFT artists</span><span><i style="background:#3FD69A"></i>Day traders</span><span><i style="background:#F27BB5"></i>Founders</span><span><i style="background:#8FC8FF"></i>Builders</span><span><i style="background:#F7C548"></i>Collectors</span><span><i style="background:#A98BFF"></i>Angels &amp; VCs</span><span><i style="background:#E9C77E"></i>Gold &amp; FX traders</span><span><i style="background:#3FD69A"></i>Nasdaq bulls</span><span><i style="background:#F27BB5"></i>NFT artists</span></div>
+    <div class="t rev"><span><i style="background:#A98BFF"></i>On-chain degens</span><span><i style="background:#8FC8FF"></i>Quant devs</span><span><i style="background:#3FD69A"></i>Community leads</span><span><i style="background:#F7C548"></i>Researchers</span><span><i style="background:#F27BB5"></i>Designers</span><span><i style="background:#E9C77E"></i>Long-term HODLers</span><span><i style="background:#8FC8FF"></i>Event hosts</span><span><i style="background:#3FD69A"></i>Analysts</span><span><i style="background:#A98BFF"></i>On-chain degens</span><span><i style="background:#8FC8FF"></i>Quant devs</span><span><i style="background:#3FD69A"></i>Community leads</span><span><i style="background:#F7C548"></i>Researchers</span><span><i style="background:#F27BB5"></i>Designers</span><span><i style="background:#E9C77E"></i>Long-term HODLers</span><span><i style="background:#8FC8FF"></i>Event hosts</span><span><i style="background:#3FD69A"></i>Analysts</span></div>
+  </div>
+</section>
+
 <section id="why" style="padding-top:0">
   <div class="wrap">
     <div class="kick rv">Why Wen Date</div>
@@ -344,9 +430,9 @@ html.js .rv.in{opacity:1;transform:none}
     <div class="kick rv">Safety first</div>
     <h2 class="rv">Built so nobody pitches you a token.</h2>
     <div class="grid3" style="margin-top:28px">
-      <div class="card rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3FD69A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Verified members only</h3><p>Every member is a real, verified person.</p></div>
-      <div class="card rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F27BB5" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h3>Scam protection built in</h3><p>Designed from day one to keep scammers out.</p></div>
-      <div class="card rv"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Private by default</h3><p>You decide what others see. Always.</p></div>
+      <div class="card rv"><div class="vz vz-ver" aria-hidden="true"><i class="face"></i><i class="scan"></i><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#03140D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></div><h3>Verified members only</h3><p>Every member is a real, verified person.</p></div>
+      <div class="card rv"><div class="vz vz-scam" aria-hidden="true"><div class="msg">hey 👋 I can 10x your bag, just send me some USDT first…</div><div class="flag">⚠ Hidden. This looks like an investment pitch.</div></div><h3>Scam protection built in</h3><p>Designed from day one to keep scammers out.</p></div>
+      <div class="card rv"><div class="vz vz-priv" aria-hidden="true"><div class="row r1">Name<b>Shown as your alias</b></div><div class="row r2">City<b>Dubai</b></div><div class="row r3">Wallet<b>0x7a…c41e</b></div></div><h3>Private by default</h3><p>You decide what others see. Always.</p></div>
     </div>
   </div>
 </section>
@@ -362,9 +448,9 @@ html.js .rv.in{opacity:1;transform:none}
       <div class="lock"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><b>Members only</b><span>Get approved to see inside.</span></div>
     </div>
     <div class="grid3" style="margin-top:28px">
-      <div class="card rv"><span class="tag">Coming soon</span><h3 style="margin-top:14px">Markets</h3><p>Talk markets with people who trade.</p></div>
-      <div class="card rv"><span class="tag">Coming soon</span><h3 style="margin-top:14px">Founders &amp; investors</h3><p>Private and invite-only.</p></div>
-      <div class="card rv"><span class="tag">Coming soon</span><h3 style="margin-top:14px">Collect</h3><p>Your shelf, on your profile.</p></div>
+      <div class="card rv"><div class="vz vz-mkt" aria-hidden="true"><i class="k" style="left:calc(50% - 92px + 0px);height:34px;background:#3FD69A;animation-delay:0.00s"></i><i class="k" style="left:calc(50% - 92px + 24px);height:52px;background:#E5484D;animation-delay:0.12s"></i><i class="k" style="left:calc(50% - 92px + 48px);height:44px;background:#3FD69A;animation-delay:0.24s"></i><i class="k" style="left:calc(50% - 92px + 72px);height:70px;background:#3FD69A;animation-delay:0.36s"></i><i class="k" style="left:calc(50% - 92px + 96px);height:58px;background:#E5484D;animation-delay:0.48s"></i><i class="k" style="left:calc(50% - 92px + 120px);height:82px;background:#3FD69A;animation-delay:0.60s"></i><i class="k" style="left:calc(50% - 92px + 144px);height:74px;background:#3FD69A;animation-delay:0.72s"></i><i class="k" style="left:calc(50% - 92px + 168px);height:96px;background:#3FD69A;animation-delay:0.84s"></i></div><span class="tag">Coming soon</span><h3 style="margin-top:14px">Markets</h3><p>Talk markets with people who trade.</p></div>
+      <div class="card rv"><div class="vz vz-deck" aria-hidden="true"><i class="d d2"></i><i class="d d3"></i><i class="d"></i><span class="lk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div><span class="tag">Coming soon</span><h3 style="margin-top:14px">Founders &amp; investors</h3><p>Private and invite-only.</p></div>
+      <div class="card rv"><div class="vz vz-col" aria-hidden="true"><i class="q q1"></i><i class="q q3"></i><i class="q q2"></i></div><span class="tag">Coming soon</span><h3 style="margin-top:14px">Collect</h3><p>Your shelf, on your profile.</p></div>
     </div>
   </div>
 </section>
@@ -489,6 +575,9 @@ html.js .rv.in{opacity:1;transform:none}
 <script>
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});els.forEach(function(e){io.observe(e)})})();
+</script>
+<script>
+document.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 </script>
 </body>
 </html>
