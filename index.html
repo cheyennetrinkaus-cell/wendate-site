@@ -607,16 +607,14 @@ html.js .rv.in{opacity:1;transform:none}
       show(code, city, st);
     };
     const fail = (msg) => { $('#err').textContent = msg; btn.disabled = false; btn.textContent = 'Apply for an invite'; };
-    // backup path: the Google Form (used only if our own backend can't be reached)
+    // backup path: one retry against our own backend, then ask them to email us (no third-party form)
+    let tries = 0;
     const viaForm = () => {
-      const fd = new FormData();
-      fd.append('entry.1863410234', email); fd.append('entry.885378801', [...modes].join(', '));
-      fd.append('entry.204221878', city); fd.append('entry.1244066014', invite); fd.append('entry.243738466', local);
-      return fetch('https://docs.google.com/forms/d/e/1FAIpQLSd0aSrYZApSU7UeolafDRKgkCj6C3v1qsNXG4SKwfg8d3PtRg/formResponse', { method: 'POST', mode: 'no-cors', body: fd })
-        .then(() => done(local)).catch(() => fail('Something went wrong. Check your connection and try again.'));
+      if (tries++ < 1) return setTimeout(send, 1500);
+      fail('We couldn’t reach our server. Please try again in a minute or email team@wendate.app.');
     };
     const ERR = { email: 'Enter a valid email first.', disposable: 'Please use an email you check. Throwaway addresses can’t get invites.', links: 'City and invite code can’t contain links.', captcha: 'Please try again in a moment.', rate: 'Too many applications from this network. Try again later.' };
-    fetch(API, {
+    const send = () => fetch(API, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, modes: [...modes], city, invite, company: $('#company').value, ms: Date.now() - t0, turnstile: window.__ts || '' }),
     })
@@ -627,6 +625,7 @@ html.js .rv.in{opacity:1;transform:none}
         return viaForm();
       })
       .catch(viaForm);
+    send();
   });
   document.querySelectorAll('.arrows button').forEach((b) => b.addEventListener('click', () => {
     const g = document.getElementById(b.dataset.g); const w = g.querySelector('.slide').getBoundingClientRect().width + 16;
