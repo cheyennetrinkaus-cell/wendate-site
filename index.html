@@ -148,6 +148,7 @@ input::placeholder{color:var(--faint)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .err{color:#ff8a8f;font-size:13px;min-height:18px}
 .note{font-size:12px;color:var(--faint)}
+.spot{display:flex;gap:12px;margin-top:16px}.spot>div{flex:1;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line)}.spot b{display:block;font-size:30px;letter-spacing:-1px;margin-top:4px;font-variant-numeric:tabular-nums}.lbl2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.share .btn{text-decoration:none}
 .done{display:none;padding:22px;border-radius:24px;background:var(--glass);border:1px solid var(--line);max-width:470px}
 .done.on{display:block}
 .code{display:flex;gap:8px;align-items:center;margin-top:12px}
@@ -345,10 +346,22 @@ html.js .rv.in{opacity:1;transform:none}
         <span class="note">18+ only. We review every application and only use your email to send your invite. <a href="/privacy">Privacy policy</a>.</span>
       </form>
       <div class="done" id="done" aria-live="polite">
-        <h3>Application received.</h3>
+        <h3>You're on the list.</h3>
         <p style="color:var(--dim);margin:0" id="doneTxt">We'll email you if your invite is approved.</p>
-        <div class="code"><b id="myCode">WEN-0000</b><button class="btn ghost sm" type="button" id="copy">Copy</button></div>
-        <p class="note" style="margin:10px 0 0">Share your code. Every friend who applies moves you up the list.</p>
+        <div class="spot" id="spot" hidden>
+          <div><span class="lbl2">Your place in line</span><b id="pos">#–</b></div>
+          <div><span class="lbl2">Friends who joined</span><b id="refs">0</b></div>
+        </div>
+        <span class="lbl2" style="display:block;margin-top:18px">Your invite link</span>
+        <div class="code"><b id="myLink">wendate.app/invite/WEN-0000</b><button class="btn ghost sm" type="button" id="copy">Copy</button></div>
+        <div class="share">
+          <a class="btn ghost sm" id="shX" target="_blank" rel="noopener">Share on X</a>
+          <a class="btn ghost sm" id="shTg" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn ghost sm" id="shWa" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <p class="note" style="margin:12px 0 0">Every friend who applies with your link moves you ahead. The top inviters get their invites first.</p>
+        <p class="note" style="margin:8px 0 0">Early codes also drop in our <a href="https://t.me/wendateapp" rel="noopener" style="color:#fff">Telegram</a>.</p>
+        <span id="myCode" hidden>WEN-0000</span>
       </div>
     </div>
     <div class="art" aria-hidden="true">
@@ -507,11 +520,24 @@ html.js .rv.in{opacity:1;transform:none}
     if (modes.has(v) && modes.size > 1) modes.delete(v); else modes.add(v);
     document.querySelectorAll('#modes .chip').forEach((c) => c.setAttribute('aria-pressed', String(modes.has(c.dataset.v))));
   }));
-  const show = (code, city) => {
+  const API = 'https://groutuedegvjzahjeiop.supabase.co/functions/v1/apply';
+  const spot = (st) => {
+    if (!st || !st.position) return;
+    $('#spot').hidden = false; $('#pos').textContent = '#' + Number(st.position).toLocaleString('en-US'); $('#refs').textContent = String(st.referrals || 0);
+  };
+  const show = (code, city, st) => {
     $('#wl').style.display = 'none';
     $('#done').classList.add('on');
     $('#myCode').textContent = code;
+    const link = 'https://wendate.app/invite/' + code;
+    $('#myLink').textContent = link.replace('https://', '');
+    const msg = 'I just got on the Wen Date waitlist: dating, friends and networking for crypto people. Use my link to skip ahead:';
+    $('#shX').href = 'https://x.com/intent/post?text=' + encodeURIComponent(msg + ' ' + link + ' @Wendateapp');
+    $('#shTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(msg);
+    $('#shWa').href = 'https://wa.me/?text=' + encodeURIComponent(msg + ' ' + link);
     $('#doneTxt').textContent = city ? `We'll email you if your invite for ${city} is approved.` : `We'll email you if your invite is approved.`;
+    spot(st);
+    if (/^WEN-[A-Z0-9]{4}$/.test(code)) fetch(API + '?code=' + encodeURIComponent(code)).then((r) => r.json()).then((j) => { if (j && j.ok) spot(j); }).catch(() => {});
   };
   try { const saved = JSON.parse(localStorage.getItem('wendate-wl') || 'null'); if (saved && saved.code) show(saved.code, saved.city); } catch (e) {}
   $('#email').addEventListener('input', () => { $('#err').textContent = ''; });
@@ -533,9 +559,9 @@ html.js .rv.in{opacity:1;transform:none}
     const local = 'WEN-' + Math.random().toString(36).slice(2, 6).toUpperCase();
     const invite = $('#invite').value.trim().slice(0, 30);
     const btn = $('#wl button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
-    const done = (code) => {
+    const done = (code, st) => {
       try { localStorage.setItem('wendate-wl', JSON.stringify({ code, city })); localStorage.setItem('wendate-wl-sent', JSON.stringify([...sent, Date.now()])); } catch (err) {}
-      show(code, city);
+      show(code, city, st);
     };
     const fail = (msg) => { $('#err').textContent = msg; btn.disabled = false; btn.textContent = 'Apply for an invite'; };
     // backup path: the Google Form (used only if our own backend can't be reached)
@@ -547,13 +573,13 @@ html.js .rv.in{opacity:1;transform:none}
         .then(() => done(local)).catch(() => fail('Something went wrong. Check your connection and try again.'));
     };
     const ERR = { email: 'Enter a valid email first.', disposable: 'Please use an email you check. Throwaway addresses can’t get invites.', links: 'City and invite code can’t contain links.', captcha: 'Please try again in a moment.', rate: 'Too many applications from this network. Try again later.' };
-    fetch('https://groutuedegvjzahjeiop.supabase.co/functions/v1/apply', {
+    fetch(API, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, modes: [...modes], city, invite, company: $('#company').value, ms: Date.now() - t0, turnstile: window.__ts || '' }),
     })
       .then(async (r) => {
         const j = await r.json().catch(() => ({}));
-        if (r.ok && j.ok) return done(j.code || local);
+        if (r.ok && j.ok) return done(j.code || local, j);
         if (ERR[j.error]) return fail(ERR[j.error]);
         return viaForm();
       })
@@ -577,7 +603,7 @@ html.js .rv.in{opacity:1;transform:none}
     svg.innerHTML = out;
   }
   $('#copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText($('#myCode').textContent); $('#copy').textContent = 'Copied'; } catch (err) { $('#copy').textContent = 'Select and copy'; }
+    try { await navigator.clipboard.writeText('https://' + $('#myLink').textContent); $('#copy').textContent = 'Copied'; } catch (err) { $('#copy').textContent = 'Select and copy'; }
   });
 }
 </script>
