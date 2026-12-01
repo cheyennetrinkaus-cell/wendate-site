@@ -613,7 +613,7 @@ html.js .rv.in{opacity:1;transform:none}
       if (tries++ < 1) return setTimeout(send, 1500);
       fail('We couldn’t reach our server. Please try again in a minute or email team@wendate.app.');
     };
-    const ERR = { email: 'Enter a valid email first.', disposable: 'Please use an email you check. Throwaway addresses can’t get invites.', links: 'City and invite code can’t contain links.', captcha: 'Please try again in a moment.', rate: 'Too many applications from this network. Try again later.' };
+    const ERR = { email: 'Enter a valid email first.', disposable: 'Please use an email you check. Throwaway addresses can’t get invites.', links: 'City and invite code can’t contain links.', captcha: 'Quick check failed. If you see “Verify you are human” above, tap it, then press Apply again.', rate: 'Too many applications from this network. Try again later.' };
     const send = () => fetch(API, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, modes: [...modes], city, invite, company: $('#company').value, ms: Date.now() - t0, turnstile: window.__ts || '' }),
