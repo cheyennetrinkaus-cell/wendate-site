@@ -621,6 +621,7 @@ html.js .rv.in{opacity:1;transform:none}
       .then(async (r) => {
         const j = await r.json().catch(() => ({}));
         if (r.ok && j.ok) return done(j.code || local, j);
+        window.__ts = ''; try { window.turnstile && window.turnstile.reset('#ts'); } catch (e) {}
         if (ERR[j.error]) return fail(ERR[j.error]);
         return viaForm();
       })
@@ -671,9 +672,9 @@ document.querySelectorAll('.card').forEach(function(c){c.addEventListener('point
 })();
 // Cloudflare Turnstile: switched on by putting the site key here (the secret lives in Supabase as TURNSTILE_SECRET).
 (function(){
-  var KEY = '';
+  var KEY = '0x4AAAAAAGbLDxkm0ZwTmlfx';
   if (!KEY) return;
-  window.onTs = function(){ window.turnstile.render('#ts', { sitekey: KEY, theme: 'dark', appearance: 'interaction-only', callback: function(t){ window.__ts = t; } }); };
+  window.onTs = function(){ window.turnstile.render('#ts', { sitekey: KEY, theme: 'dark', appearance: 'interaction-only', callback: function(t){ window.__ts = t; }, 'expired-callback': function(){ window.__ts = ''; try { window.turnstile.reset('#ts'); } catch (e) {} } }); };
   var s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTs'; s.async = true; document.head.appendChild(s);
 })();
 </script>
