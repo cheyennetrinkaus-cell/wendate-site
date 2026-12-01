@@ -182,6 +182,15 @@ section{padding:clamp(56px,8vw,110px) 0;position:relative}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px;display:block}
 .circle{position:relative;overflow:hidden;border-radius:34px;border:1px solid var(--line);padding:clamp(28px,5vw,60px);background:linear-gradient(135deg,rgba(242,123,181,.14),rgba(63,214,154,.1) 60%,rgba(255,255,255,.02))}
 .perks{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 28px}
+.teaser{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:center}
+.tv{position:relative;border-radius:30px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;background:#000;max-width:440px;justify-self:end;width:100%}
+.tv video{width:100%;height:100%;object-fit:cover;display:block}
+.tv button{position:absolute;right:14px;bottom:14px;height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.55);color:#fff;font:inherit;font-size:13px;cursor:pointer;backdrop-filter:blur(8px)}
+.cities{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.cities span{height:34px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+.cities span i{width:6px;height:6px;border-radius:9px;background:#3FD69A;margin-right:8px;display:inline-block}
+.spots{border-radius:34px;border:1px solid var(--line);padding:clamp(28px,5vw,60px);background:linear-gradient(160deg,rgba(230,207,156,.12),rgba(255,255,255,.02) 55%)}
+@media (max-width:820px){.teaser{grid-template-columns:1fr}.tv{justify-self:stretch;max-width:none}}
 .perks span{height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--line);font-size:14px}
 details{border-bottom:1px solid var(--line);padding:18px 0}
 summary{cursor:pointer;font-weight:500;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -310,7 +319,7 @@ html.js .rv.in{opacity:1;transform:none}
 <nav aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top"><svg width="38" height="32" aria-hidden="true"><use href="#mark"/></svg>wen date</a>
-    <div class="links"><a href="#ways">Three ways in</a><a href="#trust">Trust</a><a href="#safety">Safety</a><a href="#faq">FAQ</a><a class="social" href="https://x.com/wendateapp" rel="noopener" aria-label="Wen Date on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a></div>
+    <div class="links"><a href="#ways">Three ways in</a><a href="#trust">Trust</a><a href="#safety">Safety</a><a href="#spots">Date Spots</a><a href="#faq">FAQ</a><a class="social" href="https://x.com/wendateapp" rel="noopener" aria-label="Wen Date on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a></div>
     <a class="btn sm" href="#join">Apply</a>
   </div>
 </nav>
@@ -382,7 +391,24 @@ html.js .rv.in{opacity:1;transform:none}
   </div>
 </header>
 
-<div class="strip" aria-label="Cities"><div class="track"><span><b>Dubai</b></span><span><b>Lisbon</b></span><span><b>Miami</b></span><span><b>London</b></span><span><b>New York</b></span><span><b>Singapore</b></span><span><b>Berlin</b></span><span><b>Hong Kong</b></span><span><b>Zurich</b></span><span><b>Bangkok</b></span><span><b>Dubai</b></span><span><b>Lisbon</b></span><span><b>Miami</b></span><span><b>London</b></span><span><b>New York</b></span><span><b>Singapore</b></span><span><b>Berlin</b></span><span><b>Hong Kong</b></span><span><b>Zurich</b></span><span><b>Bangkok</b></span></div></div>
+<div class="strip" aria-label="Launch cities"><div class="track"><span><b>Dubai</b></span><span><b>Lisbon</b></span><span><b>Miami</b></span><span><b>London</b></span><span><b>Singapore</b></span><span><b>Tokyo</b></span><span><b>Dubai</b></span><span><b>Lisbon</b></span><span><b>Miami</b></span><span><b>London</b></span><span><b>Singapore</b></span><span><b>Tokyo</b></span><span><b>Dubai</b></span><span><b>Lisbon</b></span><span><b>Miami</b></span><span><b>London</b></span><span><b>Singapore</b></span><span><b>Tokyo</b></span><span><b>Dubai</b></span><span><b>Lisbon</b></span><span><b>Miami</b></span><span><b>London</b></span><span><b>Singapore</b></span><span><b>Tokyo</b></span></div></div>
+
+<section id="teaser">
+  <div class="wrap teaser">
+    <div>
+      <div class="kick rv">Launching first in</div>
+      <h2 class="rv">Six cities. One room for people in crypto.</h2>
+      <p class="lead rv" style="max-width:44ch">We open city by city, so the first members actually meet. No token, no points to farm, no airdrop. Just verified people.</p>
+      <div class="cities rv"><span><i></i>Dubai</span><span><i></i>Lisbon</span><span><i></i>Miami</span><span><i></i>London</span><span><i></i>Singapore</span><span><i></i>Tokyo</span></div>
+      <a class="btn" href="#join" style="margin-top:26px">Apply for your city</a>
+    </div>
+    <div class="tv rv">
+      <video id="tvv" src="teaser.mp4" poster="teaser.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Wen Date teaser"></video>
+      <button type="button" id="tvs" aria-pressed="false">Sound on</button>
+    </div>
+  </div>
+</section>
+
 
 <section id="ways">
   <div class="wrap">
@@ -485,6 +511,22 @@ html.js .rv.in{opacity:1;transform:none}
       <p class="lead" style="max-width:46ch">Approved founding members get perks that never come back.</p>
       <div class="perks"><span>Founding badge on your profile</span><span>3 invites to skip the line</span><span>Premium free for the first month</span><span>Invites to Wen Date Nights</span></div>
       <a class="btn" href="#join">Apply now</a>
+    </div>
+  </div>
+</section>
+
+<section id="spots" style="padding-top:0">
+  <div class="wrap">
+    <div class="spots rv">
+      <div class="kick rv">For bars, rooftops and restaurants</div>
+      <h2 class="rv">Become a Verified Date Spot.</h2>
+      <p class="lead" style="max-width:52ch">When two members match, Wen Date suggests where to go. Verified Date Spots are the places we recommend in each city, starting with our six launch cities.</p>
+      <div class="grid3" style="margin-top:26px">
+        <div class="card"><h3>Verified guests</h3><p>Members are selfie-verified and every application is reviewed. The people we send you are real and 18+.</p></div>
+        <div class="card"><h3>A perk you choose</h3><p>A welcome drink or a reserved table for matches. Guests show their date check-in at the bar.</p></div>
+        <div class="card"><h3>No listing fee to start</h3><p>Founding venues are free while we launch. No paid ranking, ever: spots are picked for the date, not the budget.</p></div>
+      </div>
+      <a class="btn" href="mailto:team@wendate.app?subject=Verified%20Date%20Spot" style="margin-top:26px">Talk to us</a>
     </div>
   </div>
 </section>
@@ -634,6 +676,11 @@ document.querySelectorAll('.card').forEach(function(c){c.addEventListener('point
   window.onTs = function(){ window.turnstile.render('#ts', { sitekey: KEY, theme: 'dark', appearance: 'interaction-only', callback: function(t){ window.__ts = t; } }); };
   var s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTs'; s.async = true; document.head.appendChild(s);
 })();
+</script>
+<script>
+(function(){var v=document.getElementById('tvv'),b=document.getElementById('tvs');if(!v||!b)return;
+b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play();}b.textContent=v.muted?'Sound on':'Sound off';b.setAttribute('aria-pressed',String(!v.muted));});
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)v.play().catch(function(){});else v.pause();});},{threshold:.25}).observe(v);}})();
 </script>
 </body>
 </html>
