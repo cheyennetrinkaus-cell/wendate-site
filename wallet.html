@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verify your trader wallet – Wen Date</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/icon-180.png">
+<style>
+@font-face{font-family:Geist;src:url(/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--green:#3FD69A;--dim:rgba(255,255,255,.62);--faint:rgba(255,255,255,.42);--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:Geist,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:440px;padding:48px 22px 40px}
+.logo{font-weight:600;letter-spacing:-.02em;font-size:17px;margin-bottom:36px}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.03em;margin:0 0 12px;font-weight:600}
+p{color:var(--dim);line-height:1.55;margin:0 0 14px;font-size:15px}
+.card{border:1px solid var(--line);border-radius:20px;padding:18px;margin:22px 0;background:rgba(255,255,255,.03)}
+.card li{color:var(--dim);font-size:14px;line-height:1.5;margin:6px 0}
+.card ul{margin:0;padding-left:18px}
+button,.btn{display:flex;align-items:center;justify-content:center;width:100%;height:54px;border-radius:999px;border:0;background:#fff;color:#000;font:600 16px Geist,system-ui,sans-serif;cursor:pointer;text-decoration:none;margin-top:10px}
+.btn.ghost{background:transparent;color:#fff;border:1px solid var(--line)}
+button:disabled{opacity:.5}
+.msg{margin-top:16px;font-size:14px;min-height:20px;color:var(--dim)}
+.ok{color:var(--green)}.err{color:#FF8A8A}
+.small{font-size:12px;color:var(--faint);margin-top:26px;line-height:1.5}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">wen date</div>
+  <h1>Verify your<br>trader wallet.</h1>
+  <p>Prove you trade on Hyperliquid and get the <b style="color:#fff">Verified Trader</b> badge on your Wen Date profile.</p>
+  <div class="card">
+    <ul>
+      <li>You only sign a message. No transaction, no gas, no access to your funds.</li>
+      <li>Members see months active and your return in %, never amounts or your address.</li>
+      <li>You can hide the badge or unlink the wallet in the app at any time.</li>
+    </ul>
+  </div>
+
+  <div id="has">
+    <button id="go">Connect wallet and sign</button>
+  </div>
+  <div id="none" class="hide">
+    <p>No wallet found in this browser. Open this page inside your wallet app:</p>
+    <a class="btn" id="mm">Open in MetaMask</a>
+    <a class="btn ghost" id="cb">Open in Coinbase Wallet</a>
+    <a class="btn ghost" id="ph">Open in Phantom</a>
+    <p class="small">Using Rabby or another wallet? Copy this page's link and open it in the wallet's browser, or open it on a computer with your wallet extension.</p>
+    <button class="btn ghost" id="copy">Copy link</button>
+  </div>
+  <div class="msg" id="msg"></div>
+  <a class="btn hide" id="back" href="wendate://">Back to Wen Date</a>
+  <p class="small">If this wallet has never traded on Hyperliquid, the badge says "No trades yet". Data comes from Hyperliquid's public API.</p>
+</main>
+<script>
+(function(){
+  var API = 'https://groutuedegvjzahjeiop.supabase.co/functions/v1/hl-verify';
+  var n = new URLSearchParams(location.search).get('n') || '';
+  var $ = function(id){ return document.getElementById(id); };
+  var say = function(t, cls){ var m = $('msg'); m.textContent = t; m.className = 'msg ' + (cls || ''); };
+  var ERR = { expired: 'This link has expired. Start again in the app (Me → Verified Trader).', signature: 'The signature did not match. Please try again.', wallet_taken: 'This wallet is already linked to another Wen Date account.', address: 'That is not a valid wallet address.', bad_request: 'This link is incomplete. Start again in the app.', server: 'Something went wrong on our side. Please try again in a minute.' };
+  if (!/^[a-f0-9]{24}$/.test(n)) { $('has').classList.add('hide'); say('This link is incomplete. Start again in the app (Me → Verified Trader).', 'err'); return; }
+  var here = location.href;
+  $('mm').href = 'https://metamask.app.link/dapp/' + here.replace(/^https?:\/\//, '');
+  $('cb').href = 'https://go.cb-w.com/dapp?cb_url=' + encodeURIComponent(here);
+  $('ph').href = 'https://phantom.app/ul/browse/' + encodeURIComponent(here) + '?ref=' + encodeURIComponent('https://wendate.app');
+  $('copy').onclick = function(){ try { navigator.clipboard.writeText(here); say('Link copied.', 'ok'); } catch (e) { say(here); } };
+  var eth = window.ethereum;
+  if (!eth) { $('has').classList.add('hide'); $('none').classList.remove('hide'); return; }
+  var message = 'Wen Date: I own this wallet.\nThis only proves ownership. It cannot move funds.\nCode: ' + n;
+  $('go').onclick = async function(){
+    var b = $('go'); b.disabled = true; say('Waiting for your wallet…');
+    try {
+      var accs = await eth.request({ method: 'eth_requestAccounts' });
+      var address = accs && accs[0];
+      if (!address) throw new Error('no account');
+      var hex = '0x' + Array.from(new TextEncoder().encode(message)).map(function(x){ return x.toString(16).padStart(2, '0'); }).join('');
+      var signature = await eth.request({ method: 'personal_sign', params: [hex, address] });
+      say('Checking your Hyperliquid history…');
+      var r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nonce: n, address: address, signature: signature }) });
+      var j = await r.json().catch(function(){ return {}; });
+      if (r.ok && j.ok) {
+        var line = j.tier + (j.months_active ? ' · ' + j.months_active + ' months on Hyperliquid' : '');
+        say('Verified. ' + line + '. Go back to the app to see your badge.', 'ok');
+        $('has').classList.add('hide'); $('back').classList.remove('hide');
+      } else { say(ERR[j.error] || 'That did not work. Please try again.', 'err'); b.disabled = false; }
+    } catch (e) {
+      say(e && e.code === 4001 ? 'You cancelled the signature. Nothing was shared.' : 'That did not work. Please try again.', 'err'); b.disabled = false;
+    }
+  };
+})();
+</script>
+</body>
+</html>
