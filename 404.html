@@ -3,7 +3,8 @@
 <script>
 (function(){
   var m = location.pathname.match(/^\/invite\/([A-Za-z0-9-]{4,20})\/?$/);
-  location.replace(m ? '/?invite=' + encodeURIComponent(m[1].toUpperCase()) : '/');
+  var a = location.pathname.match(/^\/i\/([A-Za-z0-9-]{3,24})\/?$/);
+  location.replace(m ? '/?invite=' + encodeURIComponent(m[1].toUpperCase()) : a ? '/?a=' + encodeURIComponent(a[1].toLowerCase()) + '#join' : '/');
 })();
 </script></head>
 <body style="background:#000;color:#fff;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0">

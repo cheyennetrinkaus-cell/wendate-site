@@ -568,7 +568,7 @@ html.js .rv.in{opacity:1;transform:none}
     if (!st || !st.position) return;
     $('#spot').hidden = false; $('#pos').textContent = '#' + Number(st.position).toLocaleString('en-US'); $('#refs').textContent = String(st.referrals || 0);
   };
-  const show = (code, city, st) => {
+  const show = (code, city, st, amb) => {
     $('#wl').style.display = 'none';
     $('#done').classList.add('on');
     $('#myCode').textContent = code;
@@ -579,10 +579,11 @@ html.js .rv.in{opacity:1;transform:none}
     $('#shTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(msg);
     $('#shWa').href = 'https://wa.me/?text=' + encodeURIComponent(msg + ' ' + link);
     $('#doneTxt').textContent = city ? `We'll email you if your invite for ${city} is approved.` : `We'll email you if your invite is approved.`;
+    if (amb) { $('#doneTxt').textContent = `You're in. ${amb} invited you, so you skip the waitlist and join as a Founding member. Check your email, then sign up in the app with the same address.`; $('#spot').hidden = true; return; }
     spot(st);
     if (/^WEN-[A-Z0-9]{4}$/.test(code)) fetch(API + '?code=' + encodeURIComponent(code)).then((r) => r.json()).then((j) => { if (j && j.ok) spot(j); }).catch(() => {});
   };
-  try { const saved = JSON.parse(localStorage.getItem('wendate-wl') || 'null'); if (saved && saved.code) show(saved.code, saved.city); } catch (e) {}
+  try { const saved = JSON.parse(localStorage.getItem('wendate-wl') || 'null'); if (saved && saved.code) show(saved.code, saved.city, null, saved.amb); } catch (e) {}
   $('#email').addEventListener('input', () => { $('#err').textContent = ''; });
   // spam guards: hidden honeypot field, minimum time on page, disposable domains, links, and a per-browser limit
   const t0 = Date.now();
@@ -603,8 +604,9 @@ html.js .rv.in{opacity:1;transform:none}
     const invite = $('#invite').value.trim().slice(0, 30);
     const btn = $('#wl button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
     const done = (code, st) => {
-      try { localStorage.setItem('wendate-wl', JSON.stringify({ code, city })); localStorage.setItem('wendate-wl-sent', JSON.stringify([...sent, Date.now()])); } catch (err) {}
-      show(code, city, st);
+      const amb = st && st.approved ? String(st.ambassador || 'A founding ambassador') : '';
+      try { localStorage.setItem('wendate-wl', JSON.stringify({ code, city, amb })); localStorage.setItem('wendate-wl-sent', JSON.stringify([...sent, Date.now()])); } catch (err) {}
+      show(code, city, st, amb);
     };
     const fail = (msg) => { $('#err').textContent = msg; btn.disabled = false; btn.textContent = 'Apply for an invite'; };
     // backup path: one retry against our own backend, then ask them to email us (no third-party form)
@@ -669,6 +671,26 @@ document.querySelectorAll('.card').forEach(function(c){c.addEventListener('point
   document.getElementById('invopen').href = 'wendate://invite/' + encodeURIComponent(q);
   var f = document.getElementById('invite'); if (f) f.value = q;
   try { history.replaceState(null, '', '/?invite=' + encodeURIComponent(q)); } catch (e) {}
+})();
+// Ambassador links: wendate.app/i/<name> (static page or 404.html forwards here as ?a=<name>).
+// People who apply through one skip the waitlist and join as Founding members.
+(function(){
+  var a = new URLSearchParams(location.search).get('a') || (location.pathname.match(/^\/i\/([A-Za-z0-9-]{3,24})/) || [])[1] || '';
+  try { if (!a) a = localStorage.getItem('wendate-amb') || ''; } catch (e) {}
+  a = a.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24);
+  if (!a) return;
+  fetch('https://groutuedegvjzahjeiop.supabase.co/functions/v1/apply?a=' + encodeURIComponent(a)).then(function(r){ return r.json(); }).then(function(j){
+    if (!j || !j.ok) { try { localStorage.removeItem('wendate-amb'); } catch (e) {} return; }
+    try { localStorage.setItem('wendate-amb', a); } catch (e) {}
+    var box = document.getElementById('invbox'); if (!box) return;
+    box.hidden = false;
+    var ps = box.querySelectorAll('p');
+    box.querySelector('b').textContent = 'You\u2019ve been invited 🎟';
+    if (ps[0]) { ps[0].textContent = ''; var who = document.createElement('b'); who.style.color = '#fff'; who.textContent = j.name || a; ps[0].appendChild(who); ps[0].appendChild(document.createTextNode(' invited you. You skip the waitlist and join as a Founding member.')); }
+    if (ps[1]) { ps[1].textContent = 'Apply below with the email you\u2019ll use in the app. Your invite is already filled in.'; }
+    var f = document.getElementById('invite'); if (f) f.value = a.toUpperCase();
+    try { history.replaceState(null, '', '/?a=' + encodeURIComponent(a)); } catch (e) {}
+  }).catch(function(){});
 })();
 // Cloudflare Turnstile: switched on by putting the site key here (the secret lives in Supabase as TURNSTILE_SECRET).
 (function(){
