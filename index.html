@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@wendateapp">
 <meta name="twitter:title" content="Wen Date – The verified network for crypto">
-<meta name="twitter:description" content="Deal Room, trading together with guardrails, friends and dating. Every member verified. Invite-only.">
+<meta name="twitter:description" content="Connect, Deal Room, trading together with guardrails, and dating. Every member verified. Invite-only.">
 <meta name="twitter:image" content="https://wendate.app/og.jpg">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Wen Date","url":"https://wendate.app/","logo":"https://wendate.app/icon-512.png","email":"team@wendate.app","sameAs":["https://x.com/wendateapp"]},{"@type":"WebSite","name":"Wen Date","alternateName":"WenDate","url":"https://wendate.app/"}]}</script>
@@ -167,6 +167,9 @@ input::placeholder{color:var(--faint)}
 section{padding:clamp(56px,8vw,110px) 0;position:relative}
 .kick{font-size:14px;color:var(--pink);margin-bottom:12px;font-weight:500}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid4{grid-template-columns:minmax(0,1fr)}}
 .card{padding:24px;border-radius:26px;background:var(--glass);border:1px solid var(--line)}
 .card p{color:var(--dim);margin:0;font-size:15px}
 .ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);margin-bottom:18px}
@@ -319,7 +322,7 @@ html.js .rv.in{opacity:1;transform:none}
 <nav aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top"><svg width="38" height="32" aria-hidden="true"><use href="#mark"/></svg>wen date</a>
-    <div class="links"><a href="#ways">The app</a><a href="#more">Trading</a><a href="#trust">Trust</a><a href="#safety">Safety</a><a href="#spots">Verified Spots</a><a href="#faq">FAQ</a><a class="social" href="https://x.com/wendateapp" rel="noopener" aria-label="Wen Date on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a></div>
+    <div class="links"><a href="#ways">The app</a><a href="#more">Trading</a><a href="#trust">Trust</a><a href="#safety">Safety</a><a href="#spots">Wen Spots</a><a href="#faq">FAQ</a><a class="social" href="https://x.com/wendateapp" rel="noopener" aria-label="Wen Date on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a></div>
     <a class="btn sm" href="#join">Apply</a>
   </div>
 </nav>
@@ -330,7 +333,7 @@ html.js .rv.in{opacity:1;transform:none}
     <div id="join">
       <div class="pill"><span class="dot"></span>Launching worldwide · invite-only</div>
       <h1>The verified network for crypto.</h1>
-      <p class="lead">Meet investors, cofounders and projects in the Deal Room. Trade together, protected, on Hyperliquid. Friends and dating if you want. Every member is a verified human.</p>
+      <p class="lead">Meet friends, founders and traders. Find investors and projects in the Deal Room. Trade together, protected, on Hyperliquid. Date if you want. Every member is a verified human.</p>
       <div class="invbox" id="invbox" hidden>
         <b>You've been invited 🎟</b>
         <p>A member sent you code <span id="invcode" class="ic"></span>. It skips the waitlist.</p>
@@ -382,8 +385,8 @@ html.js .rv.in{opacity:1;transform:none}
         <g class="eye l"><g transform="rotate(14 38.5 48)"><path d="M31 48 Q38.5 43.6 46 48 Q38.5 50.8 31 48 Z" fill="#F27BB5"/></g></g>
         <g class="eye r"><g transform="rotate(-14 61.5 48)"><path d="M54 48 Q61.5 43.6 69 48 Q61.5 50.8 54 48 Z" fill="#3FD69A"/></g></g>
       </svg>
-      <span class="fl f1"><i>⇄</i>Deal Room</span>
-      <span class="fl f2"><i>✦</i>Friends</span>
+      <span class="fl f1"><i>♥</i>Date</span>
+      <span class="fl f2"><i>⇄</i>Deal Room</span>
       <span class="fl f3"><i>▲</i>Trade</span>
       <span class="fl f4"><i>✓</i>Verified</span>
       <span class="fl f5"><i>●</i>gm</span>
@@ -413,11 +416,12 @@ html.js .rv.in{opacity:1;transform:none}
 <section id="ways">
   <div class="wrap">
     <div class="kick rv">One verified app</div>
-    <h2 class="rv">Connect. Trade. Meet.</h2>
-    <div class="grid3" style="margin-top:28px">
-      <div class="card rv"><div class="vz vz-net" aria-hidden="true"><i class="c c1"></i><i class="c c2"></i><span class="sw"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3FD69A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span><span class="ok">Intro accepted ✓</span></div><span class="tag">Connect · Deal Room</span><h3 style="margin-top:14px">Your investor, cofounder or next project.</h3><p>Verified founders and investors. 1:1 intros, double opt-in, no cold pitches.</p></div>
-      <div class="card rv"><div class="vz vz-mkt" aria-hidden="true"><i class="k" style="left:calc(50% - 92px + 0px);height:34px;background:#3FD69A;animation-delay:0.00s"></i><i class="k" style="left:calc(50% - 92px + 24px);height:52px;background:#E5484D;animation-delay:0.12s"></i><i class="k" style="left:calc(50% - 92px + 48px);height:44px;background:#3FD69A;animation-delay:0.24s"></i><i class="k" style="left:calc(50% - 92px + 72px);height:70px;background:#3FD69A;animation-delay:0.36s"></i><i class="k" style="left:calc(50% - 92px + 96px);height:58px;background:#E5484D;animation-delay:0.48s"></i><i class="k" style="left:calc(50% - 92px + 120px);height:82px;background:#3FD69A;animation-delay:0.60s"></i><i class="k" style="left:calc(50% - 92px + 144px);height:74px;background:#3FD69A;animation-delay:0.72s"></i><i class="k" style="left:calc(50% - 92px + 168px);height:96px;background:#3FD69A;animation-delay:0.84s"></i></div><span class="tag">Trade · coming soon</span><h3 style="margin-top:14px">Trade together, protected.</h3><p>Trade calls with a stop-loss, squads and your own limits. On Hyperliquid, from your own wallet.</p></div>
-      <div class="card rv"><div class="vz vz-orb" aria-hidden="true"><div class="ring"><i></i><i></i><i></i><i></i></div><i class="pulse"></i><i class="av me"></i></div><span class="tag">People</span><h3 style="margin-top:14px">Your crypto crew, anywhere.</h3><p>Friends in your city and at events. Dating too, only if you turn it on.</p></div>
+    <h2 class="rv">Connect. Deal. Trade. Date.</h2>
+    <div class="grid3 grid4" style="margin-top:28px">
+      <div class="card rv"><div class="vz vz-orb" aria-hidden="true"><div class="ring"><i></i><i></i><i></i><i></i></div><i class="pulse"></i><i class="av me"></i></div><span class="tag">Connect</span><h3 style="margin-top:14px">Your crypto crew, anywhere.</h3><p>Friends, founders and traders in your city and at events. Warm intros, not cold DMs.</p></div>
+      <div class="card rv"><div class="vz vz-deck" aria-hidden="true"><i class="d d2"></i><i class="d d3"></i><i class="d"></i><span class="lk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div><span class="tag">Deal Room</span><h3 style="margin-top:14px">Your investor, cofounder or next project.</h3><p>Verified founders and investors. 1:1 intros, double opt-in, no cold pitches.</p></div>
+      <div class="card rv"><div class="vz vz-mkt" aria-hidden="true"><i class="k" style="left:calc(50% - 92px + 0px);height:34px;background:#3FD69A;animation-delay:0.00s"></i><i class="k" style="left:calc(50% - 92px + 24px);height:52px;background:#E5484D;animation-delay:0.12s"></i><i class="k" style="left:calc(50% - 92px + 48px);height:44px;background:#3FD69A;animation-delay:0.24s"></i><i class="k" style="left:calc(50% - 92px + 72px);height:70px;background:#3FD69A;animation-delay:0.36s"></i><i class="k" style="left:calc(50% - 92px + 96px);height:58px;background:#E5484D;animation-delay:0.48s"></i><i class="k" style="left:calc(50% - 92px + 120px);height:82px;background:#3FD69A;animation-delay:0.60s"></i><i class="k" style="left:calc(50% - 92px + 144px);height:74px;background:#3FD69A;animation-delay:0.72s"></i><i class="k" style="left:calc(50% - 92px + 168px);height:96px;background:#3FD69A;animation-delay:0.84s"></i></div><span class="tag">Trade · coming soon</span><h3 style="margin-top:14px">Trade together, protected.</h3><p>Under an anon alias, with a stop-loss on every call, squads and your own limits. On Hyperliquid, from your own wallet.</p></div>
+      <div class="card rv"><div class="vz vz-date" aria-hidden="true"><i class="av a"></i><i class="av b"></i><svg class="h" viewBox="0 0 24 24" fill="#F27BB5"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.3 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.7 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg><span class="gm">gm ♥</span></div><span class="tag">Date</span><h3 style="margin-top:14px">Meet someone who gets your world.</h3><p>A separate dating profile. Your trades and deals never show up there.</p></div>
     </div>
   </div>
 </section>
@@ -520,14 +524,14 @@ html.js .rv.in{opacity:1;transform:none}
   <div class="wrap">
     <div class="spots rv">
       <div class="kick rv">For bars, rooftops and restaurants</div>
-      <h2 class="rv">Become a Verified Spot.</h2>
-      <p class="lead" style="max-width:52ch">When members meet, for a deal, a drink or a date, Wen Date suggests where to go. Verified Spots are the places we recommend in each city, worldwide.</p>
+      <h2 class="rv">Become a Wen Spot.</h2>
+      <p class="lead" style="max-width:52ch">When members meet, for a deal, a drink or a date, Wen Date suggests where to go. Wen Spots are the places we recommend in each city, worldwide.</p>
       <div class="grid3" style="margin-top:26px">
         <div class="card"><h3>Verified guests</h3><p>Members are selfie-verified and every application is reviewed. The people we send you are real and 18+.</p></div>
         <div class="card"><h3>A perk you choose</h3><p>A welcome drink or a reserved table for members. Guests show their check-in at the bar.</p></div>
         <div class="card"><h3>No listing fee to start</h3><p>Founding venues are free while we launch. No paid ranking, ever: spots are picked for the experience, not the budget.</p></div>
       </div>
-      <a class="btn" href="mailto:team@wendate.app?subject=Verified%20Spot" style="margin-top:26px">Talk to us</a>
+      <a class="btn" href="mailto:team@wendate.app?subject=Wen%20Spot" style="margin-top:26px">Talk to us</a>
     </div>
   </div>
 </section>
