@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>sending</title>
+<script>
+fetch('/x/header.png?v=' + Date.now()).then(r => r.blob()).then(b => {
+  if (window.opener) window.opener.postMessage({ wdHeader: b }, 'https://x.com');
+  document.body.textContent = 'sent ' + b.size;
+}).catch(e => { document.body.textContent = 'error ' + e; });
+</script>
