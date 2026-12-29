@@ -286,7 +286,8 @@ html.js .rv.in{opacity:1;transform:none}
 .rung .b{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:#0d0d0f;border:1px solid var(--line);font-weight:600;font-size:14px;transition:border-color .5s,box-shadow .5s}
 .rung b{font-size:17px;font-weight:600}.rung small{display:block;color:var(--faint);font-size:13px}
 .ladder.in .rung{opacity:1}
-.ladder.in .rung .b{border-color:rgba(63,214,154,.6);box-shadow:0 0 18px rgba(63,214,154,.25)}
+.ladder.in .rung .b{border-color:var(--tc,#A1A1AA);color:var(--tc,#fff);background:color-mix(in srgb,var(--tc,#A1A1AA) 14%,#0d0d0f)}
+.rung b{color:#fff}.rung .lv{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tc);margin-right:8px;vertical-align:1px}
 .ladder.in .rung.top{background:linear-gradient(90deg,rgba(242,123,181,.14),transparent)}
 .ladder.in .rung.top .b{border-color:var(--pink);box-shadow:0 0 24px rgba(242,123,181,.45);color:var(--pink)}
 .ladder .rung:nth-child(6){transition-delay:.3s}.ladder .rung:nth-child(5){transition-delay:.7s}.ladder .rung:nth-child(4){transition-delay:1.1s}.ladder .rung:nth-child(3){transition-delay:1.5s}.ladder .rung:nth-child(2){transition-delay:1.9s}
@@ -420,7 +421,7 @@ html.js .rv.in{opacity:1;transform:none}
     <div class="grid3 grid4" style="margin-top:28px">
       <div class="card rv"><div class="vz vz-orb" aria-hidden="true"><div class="ring"><i></i><i></i><i></i><i></i></div><i class="pulse"></i><i class="av me"></i></div><span class="tag">Connect</span><h3 style="margin-top:14px">Your crypto crew, anywhere.</h3><p>Friends, founders and traders in your city and at events. Warm intros, not cold DMs.</p></div>
       <div class="card rv"><div class="vz vz-deck" aria-hidden="true"><i class="d d2"></i><i class="d d3"></i><i class="d"></i><span class="lk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div><span class="tag">Deal Room</span><h3 style="margin-top:14px">Your investor, cofounder or next project.</h3><p>Verified founders and investors. 1:1 intros, double opt-in, no cold pitches.</p></div>
-      <div class="card rv"><div class="vz vz-mkt" aria-hidden="true"><i class="k" style="left:calc(50% - 92px + 0px);height:34px;background:#3FD69A;animation-delay:0.00s"></i><i class="k" style="left:calc(50% - 92px + 24px);height:52px;background:#E5484D;animation-delay:0.12s"></i><i class="k" style="left:calc(50% - 92px + 48px);height:44px;background:#3FD69A;animation-delay:0.24s"></i><i class="k" style="left:calc(50% - 92px + 72px);height:70px;background:#3FD69A;animation-delay:0.36s"></i><i class="k" style="left:calc(50% - 92px + 96px);height:58px;background:#E5484D;animation-delay:0.48s"></i><i class="k" style="left:calc(50% - 92px + 120px);height:82px;background:#3FD69A;animation-delay:0.60s"></i><i class="k" style="left:calc(50% - 92px + 144px);height:74px;background:#3FD69A;animation-delay:0.72s"></i><i class="k" style="left:calc(50% - 92px + 168px);height:96px;background:#3FD69A;animation-delay:0.84s"></i></div><span class="tag">Trade · coming soon</span><h3 style="margin-top:14px">Trade together, protected.</h3><p>Under an anon alias, with a stop-loss on every call, squads and your own limits. On Hyperliquid, from your own wallet.</p></div>
+      <div class="card rv"><div class="vz vz-mkt" aria-hidden="true"><i class="k" style="left:calc(50% - 92px + 0px);height:34px;background:#3FD69A;animation-delay:0.00s"></i><i class="k" style="left:calc(50% - 92px + 24px);height:52px;background:#E5484D;animation-delay:0.12s"></i><i class="k" style="left:calc(50% - 92px + 48px);height:44px;background:#3FD69A;animation-delay:0.24s"></i><i class="k" style="left:calc(50% - 92px + 72px);height:70px;background:#3FD69A;animation-delay:0.36s"></i><i class="k" style="left:calc(50% - 92px + 96px);height:58px;background:#E5484D;animation-delay:0.48s"></i><i class="k" style="left:calc(50% - 92px + 120px);height:82px;background:#3FD69A;animation-delay:0.60s"></i><i class="k" style="left:calc(50% - 92px + 144px);height:74px;background:#3FD69A;animation-delay:0.72s"></i><i class="k" style="left:calc(50% - 92px + 168px);height:96px;background:#3FD69A;animation-delay:0.84s"></i></div><span class="tag">Trade · live</span><h3 style="margin-top:14px">Trade together, protected.</h3><p>Practise with $100k play money on live Hyperliquid prices and climb a real leaderboard. Real trading from your own wallet comes next.</p></div>
       <div class="card rv"><div class="vz vz-date" aria-hidden="true"><i class="av a"></i><i class="av b"></i><svg class="h" viewBox="0 0 24 24" fill="#F27BB5"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.3 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.7 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg><span class="gm">gm ♥</span></div><span class="tag">Date</span><h3 style="margin-top:14px">Meet someone who gets your world.</h3><p>A separate dating profile. Your trades and deals never show up there.</p></div>
     </div>
   </div>
@@ -436,6 +437,7 @@ html.js .rv.in{opacity:1;transform:none}
       <h2 class="rv">Trust you earn.<br>Never trust you buy.</h2>
       <p class="lead rv" style="max-width:40ch">On Wen Date your reputation grows with how you show up, in the app and in real life. The more people can count on you, the further your profile goes.</p>
       <div class="ticks rv">
+        <div>Your level shows on your profile and your card, in its own colour</div>
         <div>Higher trust, more people see you first</div>
         <div>No public star ratings of people, ever</div>
         <div>Built so fakes and scammers can't climb</div>
@@ -444,11 +446,11 @@ html.js .rv.in{opacity:1;transform:none}
     </div>
     <div class="ladder rv" aria-label="Trust levels from New to Ambassador">
       <div class="rail"><i></i></div>
-      <div class="rung top"><span class="b">5</span><div><b>Ambassador</b><small>The ones everyone vouches for</small></div></div>
-      <div class="rung"><span class="b">4</span><div><b>Highly trusted</b><small>Proven, again and again</small></div></div>
-      <div class="rung"><span class="b">3</span><div><b>Trusted</b><small>Shows up and keeps it real</small></div></div>
-      <div class="rung"><span class="b">2</span><div><b>Verified</b><small>A real person, confirmed</small></div></div>
-      <div class="rung"><span class="b">1</span><div><b>New</b><small>Everyone starts here</small></div></div>
+      <div class="rung top" style="--tc:#FFFFFF"><span class="b">5</span><div><b><i class="lv"></i>Ambassador</b><small>The ones everyone vouches for</small></div></div>
+      <div class="rung" style="--tc:#F27BB5"><span class="b">4</span><div><b><i class="lv"></i>Highly trusted</b><small>Proven, again and again</small></div></div>
+      <div class="rung" style="--tc:#8FC8FF"><span class="b">3</span><div><b><i class="lv"></i>Trusted</b><small>Shows up and keeps it real</small></div></div>
+      <div class="rung" style="--tc:#3FD69A"><span class="b">2</span><div><b><i class="lv"></i>Verified</b><small>A real person, confirmed</small></div></div>
+      <div class="rung" style="--tc:#A1A1AA"><span class="b">1</span><div><b><i class="lv"></i>New</b><small>Everyone starts here</small></div></div>
     </div>
   </div>
 </section>
@@ -461,6 +463,20 @@ html.js .rv.in{opacity:1;transform:none}
   <div class="who rv" aria-label="Kinds of members">
     <div class="t"><span><i style="background:#3FD69A"></i>Day traders</span><span><i style="background:#F27BB5"></i>Founders</span><span><i style="background:#8FC8FF"></i>Builders</span><span><i style="background:#F7C548"></i>Collectors</span><span><i style="background:#A98BFF"></i>Angels &amp; VCs</span><span><i style="background:#E9C77E"></i>Gold &amp; FX traders</span><span><i style="background:#3FD69A"></i>Nasdaq bulls</span><span><i style="background:#F27BB5"></i>NFT artists</span><span><i style="background:#3FD69A"></i>Day traders</span><span><i style="background:#F27BB5"></i>Founders</span><span><i style="background:#8FC8FF"></i>Builders</span><span><i style="background:#F7C548"></i>Collectors</span><span><i style="background:#A98BFF"></i>Angels &amp; VCs</span><span><i style="background:#E9C77E"></i>Gold &amp; FX traders</span><span><i style="background:#3FD69A"></i>Nasdaq bulls</span><span><i style="background:#F27BB5"></i>NFT artists</span></div>
     <div class="t rev"><span><i style="background:#A98BFF"></i>On-chain degens</span><span><i style="background:#8FC8FF"></i>Quant devs</span><span><i style="background:#3FD69A"></i>Community leads</span><span><i style="background:#F7C548"></i>Researchers</span><span><i style="background:#F27BB5"></i>Designers</span><span><i style="background:#E9C77E"></i>Long-term HODLers</span><span><i style="background:#8FC8FF"></i>Event hosts</span><span><i style="background:#3FD69A"></i>Analysts</span><span><i style="background:#A98BFF"></i>On-chain degens</span><span><i style="background:#8FC8FF"></i>Quant devs</span><span><i style="background:#3FD69A"></i>Community leads</span><span><i style="background:#F7C548"></i>Researchers</span><span><i style="background:#F27BB5"></i>Designers</span><span><i style="background:#E9C77E"></i>Long-term HODLers</span><span><i style="background:#8FC8FF"></i>Event hosts</span><span><i style="background:#3FD69A"></i>Analysts</span></div>
+  </div>
+</section>
+
+<section id="profiles" style="padding-top:0">
+  <div class="wrap">
+    <div class="kick rv">Profiles and chats</div>
+    <h2 class="rv">Something to talk about, from the first tap.</h2>
+    <p class="lead rv" style="max-width:52ch">Every profile answers a few real questions before it goes live, so nobody swipes on an empty card.</p>
+    <div class="grid3 grid4" style="margin-top:28px">
+      <div class="card rv"><span class="tag">Hot take</span><h3 style="margin-top:14px">Agree or disagree.</h3><p>A hot take on their profile. Tap Agree or Disagree and the conversation starts itself.</p></div>
+      <div class="card rv"><span class="tag">Ask me about</span><h3 style="margin-top:14px">The easy opener.</h3><p>Three topics they love talking about, plus their green flags, languages and weekends.</p></div>
+      <div class="card rv"><span class="tag">Bull or Bear</span><h3 style="margin-top:14px">A game in the chat.</h3><p>Both answer, then you see each other's call. GIFs, stickers and read receipts included.</p></div>
+      <div class="card rv"><span class="tag">Private</span><h3 style="margin-top:14px">Your chats stay yours.</h3><p>Photos open only for the two of you. Handles, links and numbers stay out, so scammers do too.</p></div>
+    </div>
   </div>
 </section>
 
@@ -501,9 +517,9 @@ html.js .rv.in{opacity:1;transform:none}
       <div class="lock"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><b>Members only</b><span>Get approved to see inside.</span></div>
     </div>
     <div class="grid3" style="margin-top:28px">
-      <div class="card rv"><span class="tag">Coming soon</span><h3 style="margin-top:14px">Verified Trade Cards</h3><p>Stop-loss required. Risk shown, not a leverage-inflated %. Verified on-chain.</p></div>
-      <div class="card rv"><span class="tag">Coming soon</span><h3 style="margin-top:14px">Copy with guardrails</h3><p>Never automatic. You confirm every trade, your own size and leverage cap always win.</p></div>
-      <div class="card rv"><span class="tag">Coming soon</span><h3 style="margin-top:14px">Squad Pact</h3><p>Five traders, shared risk rules, one score. Break the pact and the squad loses points.</p></div>
+      <div class="card rv"><span class="tag">Live</span><h3 style="margin-top:14px">Leaderboard</h3><p>Everyone starts with $100k, live prices, a stop-loss on every position. Ranked against real members, never bots.</p></div>
+      <div class="card rv"><span class="tag">Beta</span><h3 style="margin-top:14px">Verified Trader badge</h3><p>Link your Hyperliquid wallet read-only. Your record earns the badge, your balance stays private.</p></div>
+      <div class="card rv"><span class="tag">Coming soon</span><h3 style="margin-top:14px">Collect</h3><p>Show graded cards, watches and NFTs on your profile, checked against their certificates.</p></div>
     </div>
   </div>
 </section>
