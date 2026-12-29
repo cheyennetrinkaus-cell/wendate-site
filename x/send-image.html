@@ -3,7 +3,7 @@
 // hands one of our own images to the X post composer that opened this page (same image only, from this site)
 const f = new URLSearchParams(location.search).get('f') === 'discord' ? 'discord.png' : 'header.png';
 fetch('/x/' + f + '?v=' + Date.now()).then(r => r.blob()).then(b => {
-  if (window.opener) window.opener.postMessage({ wdImage: b, name: f }, 'https://x.com');
+  const t = window.opener || (window.parent !== window ? window.parent : null); if (t) t.postMessage({ wdImage: b, name: f }, 'https://x.com');
   document.body.textContent = 'sent ' + b.size;
 }).catch(e => { document.body.textContent = 'error ' + e; });
 </script>
