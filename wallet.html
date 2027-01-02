@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Verify your trader wallet – Wen Date</title>
+<title>Verify your trader wallet – Wen Deal</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/icon-180.png">
@@ -32,7 +32,7 @@ button:disabled{opacity:.5}
 <main>
   <div class="logo">wen date</div>
   <h1>Verify your<br>trader wallet.</h1>
-  <p>Prove you trade on Hyperliquid and get the <b style="color:#fff">Verified Trader</b> badge on your Wen Date profile.</p>
+  <p>Prove you trade on Hyperliquid and get the <b style="color:#fff">Verified Trader</b> badge on your Wen Deal profile.</p>
   <div class="card">
     <ul>
       <li>You only sign a message. No transaction, no gas, no access to your funds.</li>
@@ -53,7 +53,7 @@ button:disabled{opacity:.5}
     <button class="btn ghost" id="copy">Copy link</button>
   </div>
   <div class="msg" id="msg"></div>
-  <a class="btn hide" id="back" href="wendate://">Back to Wen Date</a>
+  <a class="btn hide" id="back" href="wendate://">Back to Wen Deal</a>
   <p class="small">If this wallet has never traded on Hyperliquid, the badge says "No trades yet". Data comes from Hyperliquid's public API.</p>
 </main>
 <script>
@@ -62,7 +62,7 @@ button:disabled{opacity:.5}
   var n = new URLSearchParams(location.search).get('n') || '';
   var $ = function(id){ return document.getElementById(id); };
   var say = function(t, cls){ var m = $('msg'); m.textContent = t; m.className = 'msg ' + (cls || ''); };
-  var ERR = { expired: 'This link has expired. Start again in the app (Me → Verified Trader).', signature: 'The signature did not match. Please try again.', wallet_taken: 'This wallet is already linked to another Wen Date account.', address: 'That is not a valid wallet address.', bad_request: 'This link is incomplete. Start again in the app.', server: 'Something went wrong on our side. Please try again in a minute.' };
+  var ERR = { expired: 'This link has expired. Start again in the app (Me → Verified Trader).', signature: 'The signature did not match. Please try again.', wallet_taken: 'This wallet is already linked to another Wen Deal account.', address: 'That is not a valid wallet address.', bad_request: 'This link is incomplete. Start again in the app.', server: 'Something went wrong on our side. Please try again in a minute.' };
   if (!/^[a-f0-9]{24}$/.test(n)) { $('has').classList.add('hide'); say('This link is incomplete. Start again in the app (Me → Verified Trader).', 'err'); return; }
   var here = location.href;
   $('mm').href = 'https://metamask.app.link/dapp/' + here.replace(/^https?:\/\//, '');
@@ -71,7 +71,7 @@ button:disabled{opacity:.5}
   $('copy').onclick = function(){ try { navigator.clipboard.writeText(here); say('Link copied.', 'ok'); } catch (e) { say(here); } };
   var eth = window.ethereum;
   if (!eth) { $('has').classList.add('hide'); $('none').classList.remove('hide'); return; }
-  var message = 'Wen Date: I own this wallet.\nThis only proves ownership. It cannot move funds.\nCode: ' + n;
+  var message = 'Wen Deal: I own this wallet.\nThis only proves ownership. It cannot move funds.\nCode: ' + n;
   $('go').onclick = async function(){
     var b = $('go'); b.disabled = true; say('Waiting for your wallet…');
     try {
